@@ -147,6 +147,9 @@ details.les2[open]>summary::after{content:"－"}
 details.fig>summary{font-size:13.5px;color:var(--accent);margin-top:8px}
 .fig img,img.fig{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px;display:block;background:#fff}
 img.figs{max-width:min(100%,420px)}
+.mstep{border-left:3px solid var(--ok);padding:4px 0 4px 12px;margin:10px 0}
+.mstep .ask{font-weight:650}
+.fbw{font-size:14px;color:var(--bad);margin:-4px 0 8px 14px}
 .ftab td:first-child{white-space:nowrap;color:var(--muted);font-size:13.5px}
 .bkgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bkgrid label{border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:650;font-size:14.5px;background:var(--card)}
@@ -179,6 +182,7 @@ select.self{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border
    <button data-v="painel" class="on">🏠 Painel</button>
    <button data-v="resumo">📘 Resumo</button>
    <button data-v="formulas">∑ Fórmulas</button>
+   <button data-v="metodo">🧭 Estratégia</button>
    <button data-v="treino">⚡ Quiz</button>
    <button data-v="slides">📝 Exercícios dos slides</button>
    <button data-v="provas">🗂️ Prova antiga</button>
@@ -194,6 +198,7 @@ select.self{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border
   <section class="view on" id="v-painel"></section>
   <section class="view" id="v-resumo"></section>
   <section class="view" id="v-formulas"></section>
+  <section class="view" id="v-metodo"></section>
   <section class="view" id="v-treino"></section>
   <section class="view" id="v-slides"></section>
   <section class="view" id="v-provas"></section>
@@ -639,6 +644,667 @@ Atenção: $V_m\ne V_R+V_L+V_C$ (são vetores com fases diferentes).</div>
 <tr><td>Potência média</td><td>$P=V_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R$</td></tr>
 <tr><td>Transformador</td><td>$\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1},\qquad V_1I_1=V_2I_2$</td></tr>
 </table></div></div>
+
+<!-- ============ ESTRATÉGIA: CHEATSHEET ============ -->
+<div class="mc" data-cat="all">
+<h3>🧭 Primeiro passo de qualquer questão: o que ela pede?</h3>
+<div class="tablewrap"><table>
+<tr><th>A questão pede…</th><th>Pergunta-chave</th><th>Ferramenta</th></tr>
+<tr><td>$\vec B$ criado por uma corrente</td><td>Dá para achar uma curva onde $B$ é constante e paralelo a $d\vec l$? (fio infinito, cilindro, solenoide, toroide, coaxial, placa)</td><td><b>Sim:</b> Ampère. <b>Não:</b> Biot–Savart por trechos (ou integral)</td></tr>
+<tr><td>$\oint\vec B\cdot d\vec l$ numa curva dada</td><td>Só a integral, não o campo?</td><td>Ampère direto: $\mu_0 i_{\text{env}}$ com sinais</td></tr>
+<tr><td>fem, corrente induzida ou $\vec E$ induzido</td><td>O que faz o fluxo mudar: $B(t)$, área ou ângulo?</td><td>Faraday: $\varepsilon=-\dfrac{d\Phi_B}{dt}$ + Lenz</td></tr>
+<tr><td>$\vec B$ entre placas de capacitor, ou $i_d$</td><td>Existe $\vec E$ variando onde não há corrente de condução?</td><td>Ampère–Maxwell: $i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$</td></tr>
+<tr><td>$i(t)$ ou energia num circuito com R e L</td><td>Tem capacitor?</td><td><b>Não:</b> RL, 1ª ordem, exponencial com $\tau=L/R$</td></tr>
+<tr><td>$q(t)$, $i(t)$ ou energia num circuito com L e C</td><td>Tem resistor?</td><td><b>Não:</b> LC, oscila com $\omega=1/\sqrt{LC}$. <b>Sim:</b> RLC amortecido</td></tr>
+</table></div>
+<p class="small muted">Sem calculadora: $\dfrac{\mu_0}{4\pi}=10^{-7}$, $\;\dfrac{\mu_0}{2\pi}=2\times10^{-7}$ (unidades SI).</p>
+</div>
+
+<div class="mc" data-cat="bs">
+<h3>1 · Campo por Biot–Savart (geometria geral)</h3>
+$$d\vec B=\frac{\mu_0\, i}{4\pi}\,\frac{d\vec l\times\hat r}{r^2}\qquad(\hat r\ \text{vai do pedaço de fio até o ponto P})$$
+<h4>Roteiro</h4>
+<ol>
+<li>Quebre o fio em trechos: retos, arcos, semirretas.</li>
+<li>Trecho reto cujo prolongamento <b>passa por P</b>: $d\vec l\parallel\hat r$, então contribui com <b>zero</b>.</li>
+<li>Para cada trecho, ache o <b>módulo</b> por uma fórmula pronta (tabela abaixo) e o <b>sentido</b> pela mão direita ($d\vec l\times\hat r$).</li>
+<li>Some <b>vetorialmente</b>: componente por componente, nunca só os módulos.</li>
+<li>Sem fórmula pronta? Monte a integral: parametrize o fio, escreva $d\vec l$ e $\vec r=\vec r_P-\vec r_{\text{fio}}$, faça o produto vetorial e use a simetria para zerar componentes.</li>
+</ol>
+<h4>Fórmulas prontas</h4>
+<div class="tablewrap"><table>
+<tr><th>Geometria</th><th>$B$ em P</th></tr>
+<tr><td>Fio infinito, distância $d$</td><td>$\dfrac{\mu_0 i}{2\pi d}$</td></tr>
+<tr><td>Semirreta, P na perpendicular que passa pela ponta</td><td>$\dfrac{\mu_0 i}{4\pi d}$</td></tr>
+<tr><td>Fio finito (ângulos medidos a partir da perpendicular, com sinal)</td><td>$\dfrac{\mu_0 i}{4\pi d}(\sin\theta_2-\sin\theta_1)$</td></tr>
+<tr><td>Fio finito de comprimento $L$, P na mediatriz</td><td>$\dfrac{\mu_0 i}{2\pi d}\dfrac{L}{\sqrt{L^2+4d^2}}$</td></tr>
+<tr><td>Arco de ângulo $\theta$ (rad), no centro</td><td>$\dfrac{\mu_0 i\,\theta}{4\pi R}$</td></tr>
+<tr><td>Semicírculo / espira inteira, no centro</td><td>$\dfrac{\mu_0 i}{4R}\;/\;\dfrac{\mu_0 i}{2R}$</td></tr>
+<tr><td>Espira no eixo, distância $z$ do centro</td><td>$\dfrac{\mu_0 i R^2}{2(R^2+z^2)^{3/2}}$</td></tr>
+<tr><td>Espira quadrada de lado $a$, no centro</td><td>$\dfrac{2\sqrt2\,\mu_0 i}{\pi a}$</td></tr>
+</table></div>
+<div class="alerta"><b>Armadilhas:</b> $\hat r$ sai da fonte e chega no ponto. Duas correntes opostas em lados opostos de P geram campos no <b>mesmo</b> sentido. Com $N$ espiras, multiplique por $N$.</div>
+</div>
+
+<div class="mc" data-cat="amp">
+<h3>2 · Campo por Ampère (alta simetria)</h3>
+$$\oint\vec B\cdot d\vec l=\mu_0\left(i_{\text{env}}+i_d\right)$$
+<h4>Roteiro</h4>
+<ol>
+<li>Pela simetria, descubra a <b>direção</b> de $\vec B$ e de que ele depende (só de $r$? constante?).</li>
+<li>Escolha a amperiana em que $\vec B\parallel d\vec l$ com $|\vec B|$ constante (ou $\vec B\perp d\vec l$): círculo coaxial ou retângulo.</li>
+<li>Lado esquerdo: $\oint\vec B\cdot d\vec l=B\cdot(\text{comprimento útil})$, por exemplo $B\,2\pi r$.</li>
+<li>Lado direito: corrente que <b>atravessa</b> a amperiana. Com $J$ uniforme, use proporção de áreas. Com $J(r)$, faça $i_{\text{env}}=\int_0^r J(r')\,2\pi r'\,dr'$.</li>
+<li>Isole $B$ e faça isso para cada região ($r\lt R$, $r\gt R$, …).</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Geometria</th><th>Dentro</th><th>Fora</th></tr>
+<tr><td>Cilindro maciço, $J$ uniforme, raio $R$</td><td>$\dfrac{\mu_0 i\,r}{2\pi R^2}$</td><td>$\dfrac{\mu_0 i}{2\pi r}$</td></tr>
+<tr><td>Cabo coaxial ($+i$ dentro, $-i$ fora)</td><td>entre os condutores: $\dfrac{\mu_0 i}{2\pi r}$</td><td>$0$</td></tr>
+<tr><td>Solenoide longo ($n=N/\ell$)</td><td>$\mu_0 n i$ (uniforme)</td><td>$\approx0$</td></tr>
+<tr><td>Toroide ($N$ espiras)</td><td>$\dfrac{\mu_0 N i}{2\pi r}$</td><td>$0$</td></tr>
+<tr><td>Placa infinita, densidade linear $K$ (A/m)</td><td colspan="2">$\dfrac{\mu_0 K}{2}$ dos dois lados, paralelo à placa</td></tr>
+</table></div>
+<div class="alerta"><b>Sinais:</b> com os dedos no sentido de circulação, o polegar dá a normal; corrente no sentido do polegar conta $+$. Se $\oint=0$, isso <b>não</b> significa $B=0$ sobre a curva, a não ser que a simetria garanta $B$ constante.</div>
+</div>
+
+<div class="mc" data-cat="far">
+<h3>3 · $\vec B$ variável induz $\vec E$ (Faraday–Lenz)</h3>
+$$\varepsilon=\oint\vec E\cdot d\vec l=-\frac{d\Phi_B}{dt},\qquad \Phi_B=\int\vec B\cdot d\vec A\;\;(=BA\cos\theta\ \text{se uniforme})$$
+<h4>Três jeitos de mudar o fluxo</h4>
+<div class="tablewrap"><table>
+<tr><th>O que muda</th><th>Exemplo</th><th>fem</th></tr>
+<tr><td>$B(t)$</td><td>espira parada, campo variando</td><td>$\varepsilon=-A\dfrac{dB}{dt}$ (só a área <b>com campo</b>)</td></tr>
+<tr><td>Área $A(t)$</td><td>barra nos trilhos, espira entrando no campo</td><td>$\varepsilon=BLv$</td></tr>
+<tr><td>Ângulo $\theta(t)$</td><td>espira girando (gerador)</td><td>$\varepsilon=NBA\omega\sin\omega t$</td></tr>
+</table></div>
+<h4>Depois da fem</h4>
+<ul>
+<li>Corrente: $i=\dfrac{\varepsilon_{\text{total}}}{R}$ (some baterias com sinal).</li>
+<li>Barra: força $F=iLB=\dfrac{B^2L^2v}{R}$, contra o movimento. Potência $P=Fv=\varepsilon i=i^2R$.</li>
+<li><b>Lenz:</b> a corrente cria um campo que se opõe à <b>variação</b> do fluxo (fluxo aumentando: campo induzido contrário a $\vec B$).</li>
+</ul>
+<h4>$\vec E$ induzido com simetria (solenoide de raio $R$ com $B(t)$)</h4>
+Círculo de raio $r$: $E\,2\pi r=\left|\dfrac{d\Phi_B}{dt}\right|$
+$$E=\frac{r}{2}\left|\frac{dB}{dt}\right|\ (r\lt R),\qquad E=\frac{R^2}{2r}\left|\frac{dB}{dt}\right|\ (r\gt R)$$
+<h4>Indutância</h4>
+<ul>
+<li>Autoindutância: $L=\dfrac{N\Phi_B}{i}$, $\;\varepsilon_L=-L\dfrac{di}{dt}$; solenoide $L=\mu_0 n^2 A\ell$.</li>
+<li>Mútua: $M=\dfrac{N_2\Phi_{21}}{i_1}$, $\;\varepsilon_2=-M\dfrac{di_1}{dt}$.</li>
+<li>Energia: $U_B=\tfrac12Li^2$, densidade $u_B=\dfrac{B^2}{2\mu_0}$.</li>
+</ul>
+<div class="alerta"><b>Armadilhas:</b> o fluxo usa só a área <b>onde há campo</b> (espira maior que o solenoide: use $\pi R^2$ do solenoide). Com $B$ não uniforme (fio infinito ao lado da espira), integre em faixas: $\Phi=\int B(r)\,b\,dr$.</div>
+</div>
+
+<div class="mc" data-cat="max">
+<h3>4 · $\vec E$ variável induz $\vec B$ (Ampère–Maxwell)</h3>
+$$\oint\vec B\cdot d\vec l=\mu_0 i_{\text{env}}+\mu_0\varepsilon_0\frac{d\Phi_E}{dt},\qquad i_d=\varepsilon_0\frac{d\Phi_E}{dt}$$
+<h4>Capacitor de placas circulares (raio $R$) carregando com corrente $i$</h4>
+<ol>
+<li>Entre as placas não há condução: $i_{\text{env}}=0$, só existe $i_d$.</li>
+<li>$E=\dfrac{q}{\varepsilon_0\pi R^2}$, então $\dfrac{dE}{dt}=\dfrac{i}{\varepsilon_0\pi R^2}$.</li>
+<li>Círculo de raio $r$, paralelo às placas: $\Phi_E=E\pi r^2$ (para $r\lt R$) ou $E\pi R^2$ (para $r\gt R$).</li>
+<li>$i_{d,\text{env}}=i\dfrac{r^2}{R^2}$ dentro, $i$ fora.</li>
+</ol>
+$$B=\frac{\mu_0 i\,r}{2\pi R^2}\ (r\lt R),\qquad B=\frac{\mu_0 i}{2\pi r}\ (r\gt R)\qquad\Big(\text{ou }B=\frac{\mu_0\varepsilon_0 r}{2}\frac{dE}{dt}\text{ dentro}\Big)$$
+<h4>Outros casos</h4>
+<ul>
+<li>Capacitor com $V(t)$: $E=V/d$, $\;i_d=\dfrac{\varepsilon_0A}{d}\dfrac{dV}{dt}=C\dfrac{dV}{dt}$.</li>
+<li>Atalho $i_d=\dfrac{dq}{dt}=i$ vale para o <b>capacitor inteiro</b>. Dentro de um condutor ôhmico use $E=\rho J$: $i_d=\varepsilon_0\rho\dfrac{di}{dt}$.</li>
+</ul>
+<div class="ideia"><b>Espelho Faraday ↔ Maxwell:</b> $E\,2\pi r=-\dfrac{d\Phi_B}{dt}$ e $B\,2\pi r=\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$. É a mesma conta com os papéis de $E$ e $B$ trocados (e o sinal oposto).</div>
+</div>
+
+<div class="mc" data-cat="rl">
+<h3>5 · Circuito RL</h3>
+<h4>Regras de ouro</h4>
+<ul>
+<li>A corrente no indutor <b>não salta</b>: $i(0^+)=i(0^-)$.</li>
+<li>Logo após ligar (se $i=0$ antes), o indutor age como chave <b>aberta</b>. Muito tempo depois, como <b>fio</b>.</li>
+<li>Na malha, o indutor contribui com $-L\dfrac{di}{dt}$ no sentido da corrente.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>Situação</th><th>Equação</th><th>Solução</th></tr>
+<tr><td>Ligando a fonte $\varepsilon$</td><td>$\varepsilon-Ri-L\dfrac{di}{dt}=0$</td><td>$i=\dfrac{\varepsilon}{R}\left(1-e^{-t/\tau}\right)$, $\;V_L=\varepsilon e^{-t/\tau}$</td></tr>
+<tr><td>Sem fonte (descarga)</td><td>$L\dfrac{di}{dt}+Ri=0$</td><td>$i=i_0e^{-t/\tau}$</td></tr>
+</table></div>
+$$\tau=\frac{L}{R},\qquad U_B=\tfrac12Li^2$$
+<ul>
+<li>Fração $f$ do valor final ao ligar: $t=\tau\ln\dfrac{1}{1-f}$; metade: $t=\tau\ln2$.</li>
+<li>Na descarga, a energia cai com $e^{-2t/\tau}$: metade da energia em $t=\tfrac{\tau}{2}\ln2$. Toda a energia $\tfrac12Li_0^2$ vira calor no resistor.</li>
+</ul>
+</div>
+
+<div class="mc" data-cat="lc">
+<h3>6 · Circuito LC (sem fonte), e RLC</h3>
+$$L\frac{d^2q}{dt^2}+\frac{q}{C}=0\;\Rightarrow\;q(t)=Q\cos(\omega t+\phi),\qquad\omega=\frac{1}{\sqrt{LC}},\quad T=2\pi\sqrt{LC}$$
+<ul>
+<li>$i=\dfrac{dq}{dt}=-\omega Q\sin(\omega t+\phi)$, $\;I_{\max}=\omega Q=\dfrac{Q}{\sqrt{LC}}$.</li>
+<li><b>Condições iniciais:</b> capacitor com $Q_0$ e $i(0)=0$ dá $\phi=0$. Com $q(0)=0$ e $i(0)=I_0$: $q=\dfrac{I_0}{\omega}\sin\omega t$.</li>
+<li><b>Energia:</b> $\dfrac{q^2}{2C}+\dfrac12Li^2=\dfrac{Q^2}{2C}=\dfrac12LI_{\max}^2$ (constante).</li>
+<li>Energias iguais quando $q=\dfrac{Q}{\sqrt2}$, ou seja $t=\dfrac{T}{8}$. Com $U_B=nU_E$: $q=\dfrac{Q}{\sqrt{n+1}}$.</li>
+<li>Cada energia oscila com $2\omega$ (período $T/2$).</li>
+<li><b>Analogia massa–mola:</b> $q\leftrightarrow x$, $\;L\leftrightarrow m$, $\;1/C\leftrightarrow k$, $\;R\leftrightarrow b$.</li>
+</ul>
+<h4>RLC sem fonte (amortecido, $R$ pequeno)</h4>
+$$q=Q\,e^{-Rt/2L}\cos(\omega' t),\qquad\omega'=\sqrt{\frac{1}{LC}-\left(\frac{R}{2L}\right)^2}$$
+<p class="small">A amplitude da carga cai com $e^{-Rt/2L}$ e a energia com $e^{-Rt/L}$.</p>
+</div>
+
+<!-- ============ ESTRATÉGIA: GUIA "A QUESTÃO PEDE → FAÇA" ============ -->
+<div class="mg" data-cat="bs" data-titulo="B no ponto P por um fio com trechos retos e arcos">
+<p><b>🔎 Pistas:</b> “fio dobrado”, “grampo”, “semicírculo ligado a fios retos”, “campo no centro do arco”, figura com P marcado.</p>
+<p><b>🛠️ Método:</b> Biot–Savart por trechos + superposição.</p>
+<ol><li>Liste os trechos. Os retos que apontam para P dão zero.</li><li>Arco: $\dfrac{\mu_0 i\theta}{4\pi R}$. Semirreta com P na perpendicular da ponta: $\dfrac{\mu_0 i}{4\pi d}$. Reto finito: fórmula com ângulos.</li><li>Sentido de cada um: mão direita. Escreva como $\pm\hat z$.</li><li>Some com sinais.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> fios retos com correntes opostas, um de cada lado de P, <b>somam</b>. <span class="src">Ex.: Simulado 1S2026, Q2</span></p>
+</div>
+<div class="mg" data-cat="bs" data-titulo="B num ponto do eixo de uma espira (ou fora do plano)">
+<p><b>🔎 Pistas:</b> “ponto no eixo”, “a uma distância $z$ do centro”, “demonstre”, “use Biot–Savart”.</p>
+<p><b>🛠️ Método:</b> integral de Biot–Savart com parametrização.</p>
+<ol><li>$\vec r_{\text{fio}}=R(\cos\varphi,\sin\varphi,0)$ e $d\vec l=R\,d\varphi(-\sin\varphi,\cos\varphi,0)$.</li><li>$\vec r=\vec r_P-\vec r_{\text{fio}}$; note que $|\vec r|$ é constante.</li><li>Produto vetorial; as componentes radiais integram a zero.</li><li>Integre a componente axial de $0$ a $2\pi$.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> esquecer o fator $\dfrac{R}{\sqrt{R^2+z^2}}$ (projeção no eixo). Confira com $z=0$, que deve dar $\mu_0 i/2R$.</p>
+</div>
+<div class="mg" data-cat="bs" data-titulo="B de vários fios longos paralelos num ponto">
+<p><b>🔎 Pistas:</b> “dois/três fios longos”, “ponto equidistante”, “intensidade do campo resultante”.</p>
+<p><b>🛠️ Método:</b> fio infinito para cada um + soma vetorial.</p>
+<ol><li>Desenhe eixos. Distância de cada fio ao ponto.</li><li>Módulos $\dfrac{\mu_0 i_k}{2\pi d_k}$.</li><li>Direção: $\hat B=\hat I\times\hat r$, perpendicular à linha fio–ponto.</li><li>Decomponha em $x$ e $y$, some e só então tire o módulo.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> somar módulos. Use a simetria para ver que componente cancela. <span class="src">Ex.: Bauer 8.68</span></p>
+</div>
+<div class="mg" data-cat="amp" data-titulo="B dentro e fora de cilindro (J uniforme ou J(r))">
+<p><b>🔎 Pistas:</b> “fio grosso”, “cilindro de raio $R$”, “densidade $J=J_0 r/R$”, “para $r\lt R$ e $r\gt R$”, “casca cilíndrica”.</p>
+<p><b>🛠️ Método:</b> Ampère com círculo coaxial de raio $r$.</p>
+<ol><li>$\oint=B\,2\pi r$.</li><li>$J$ uniforme: $i_{\text{env}}=i\dfrac{(\text{área dentro de }r)}{(\text{área total})}$. $J(r)$: $\int_0^r J\,2\pi r'dr'$.</li><li>Fora: $i_{\text{env}}=i_{\text{total}}$, resultado igual ao de fio fino.</li><li>Confira a continuidade em $r=R$.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> fazer $J\cdot\pi r^2$ quando $J$ depende de $r$.</p>
+</div>
+<div class="mg" data-cat="amp" data-titulo="Solenoide, toroide, coaxial, placa">
+<p><b>🔎 Pistas:</b> “$n$ espiras por metro”, “toroide de $N$ espiras”, “cabo coaxial”, “lâmina de corrente”.</p>
+<p><b>🛠️ Método:</b> Ampère. Retângulo (solenoide, placa) ou círculo (toroide, coaxial).</p>
+<ol><li>Solenoide: retângulo com um lado dentro; só esse lado contribui: $B\ell=\mu_0 n\ell i$.</li><li>Toroide: círculo de raio $r$ dentro do núcleo: $B\,2\pi r=\mu_0Ni$.</li><li>Coaxial: some as correntes envolvidas com sinal.</li><li>Placa: retângulo atravessando a placa: $2B\ell=\mu_0K\ell$.</li></ol>
+</div>
+<div class="mg" data-cat="amp" data-titulo="∮B·dl numa curva dada (sem pedir B)">
+<p><b>🔎 Pistas:</b> “determine $\oint\vec B\cdot d\vec l$ para as curvas $C_1$, $C_2$”, fios saindo/entrando.</p>
+<p><b>🛠️ Método:</b> só a lei de Ampère: $\mu_0\sum(\pm i_k)$ das correntes <b>dentro</b> da curva.</p>
+<ol><li>Declare o sentido de circulação (anti-horário: normal saindo da página).</li><li>Saindo $+$, entrando $-$ (para anti-horário).</li><li>Correntes fora da curva não entram na soma.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> tentar calcular $B$ (não há simetria). <span class="src">Ex.: Simulado 1S2026, Q1</span></p>
+</div>
+<div class="mg" data-cat="far" data-titulo="fem/corrente numa espira com B(t)">
+<p><b>🔎 Pistas:</b> “$B(t)=\dots$”, “campo varia com o tempo”, “espira parada”, “metade da espira no campo”, “fonte na espira”.</p>
+<p><b>🛠️ Método:</b> $\Phi=B(t)\,A_{\text{com campo}}$ → derivar → Lenz → $i=\varepsilon_{\text{tot}}/R$.</p>
+<ol><li>Área efetiva: só a parte imersa no campo.</li><li>$\varepsilon=-A\,dB/dt$, com sinal (escolha a normal).</li><li>Sentido por Lenz.</li><li>Bateria em série: some ou subtraia conforme a polaridade.</li><li>Inversão da corrente: quando $\varepsilon_{\text{tot}}=0$.</li></ol>
+<p class="small"><span class="src">Ex.: Simulado 1S2026, Q3</span></p>
+</div>
+<div class="mg" data-cat="far" data-titulo="Barra nos trilhos / espira entrando no campo">
+<p><b>🔎 Pistas:</b> “barra desliza”, “velocidade $v$”, “trilhos condutores”, “velocidade terminal”, “espira sai da região”.</p>
+<p><b>🛠️ Método:</b> $\varepsilon=BLv$ → $i=\varepsilon/R$ → $F=iLB$ (contra $v$) → Newton.</p>
+<ol><li>$L$ é o comprimento <b>perpendicular</b> a $\vec v$ e a $\vec B$.</li><li>Força magnética $\dfrac{B^2L^2v}{R}$.</li><li>Velocidade terminal: força aplicada igual à magnética (ou peso: $mg=\dfrac{B^2L^2v_t}{R}$).</li><li>Sem força externa: $v=v_0e^{-t/\tau}$, $\tau=\dfrac{mR}{B^2L^2}$.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> espira <b>inteira</b> dentro de campo uniforme tem fluxo constante, logo $\varepsilon=0$.</p>
+</div>
+<div class="mg" data-cat="far" data-titulo="Campo elétrico induzido dentro/fora de solenoide">
+<p><b>🔎 Pistas:</b> “campo elétrico induzido a uma distância $r$ do eixo”, “região cilíndrica com $B(t)$”, “força num elétron em repouso”.</p>
+<p><b>🛠️ Método:</b> Faraday com círculo coaxial: $E\,2\pi r=\left|\dfrac{d\Phi_B}{dt}\right|$.</p>
+<ol><li>$r\lt R$: $\Phi=B\pi r^2$, então $E=\dfrac r2\dfrac{dB}{dt}$.</li><li>$r\gt R$: $\Phi=B\pi R^2$, então $E=\dfrac{R^2}{2r}\dfrac{dB}{dt}$.</li><li>Linhas de $\vec E$ são círculos; sentido por Lenz.</li><li>Força: $F=qE$.</li></ol>
+</div>
+<div class="mg" data-cat="far" data-titulo="Espira girando / gerador">
+<p><b>🔎 Pistas:</b> “gira com velocidade angular $\omega$”, “gerador”, “fem máxima”.</p>
+<p><b>🛠️ Método:</b> $\Phi=NBA\cos\omega t$ → $\varepsilon=NBA\omega\sin\omega t$, $\;\varepsilon_{\max}=NBA\omega$.</p>
+</div>
+<div class="mg" data-cat="far" data-titulo="Fluxo de B não uniforme (fio ao lado de espira) / indutância">
+<p><b>🔎 Pistas:</b> “fio longo coplanar com espira retangular”, “indutância do toroide”, “indutância mútua”.</p>
+<p><b>🛠️ Método:</b> integrar o fluxo em faixas paralelas ao fio.</p>
+<ol><li>Faixa de largura $dr$ a distância $r$: $d\Phi=\dfrac{\mu_0 i}{2\pi r}\,b\,dr$.</li><li>$\Phi=\dfrac{\mu_0 ib}{2\pi}\ln\dfrac{a+w}{a}$.</li><li>fem: derive no tempo (se $i$ varia) ou use $M=\Phi/i$.</li><li>Autoindutância: $L=N\Phi/i$.</li></ol>
+</div>
+<div class="mg" data-cat="max" data-titulo="B entre as placas de um capacitor carregando">
+<p><b>🔎 Pistas:</b> “capacitor sendo carregado”, “placas circulares de raio $R$”, “campo magnético entre as placas a uma distância $r$ do eixo”.</p>
+<p><b>🛠️ Método:</b> Ampère–Maxwell com círculo de raio $r$ paralelo às placas.</p>
+<ol><li>$i_{\text{env}}=0$ (não há condução entre as placas).</li><li>$i_{d,\text{env}}=i\dfrac{r^2}{R^2}$ (dentro) ou $i$ (fora).</li><li>$B\,2\pi r=\mu_0 i_{d,\text{env}}$.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> concluir $B=0$ por não haver corrente entre as placas.</p>
+</div>
+<div class="mg" data-cat="max" data-titulo="Corrente de deslocamento dado E(t), V(t) ou num condutor">
+<p><b>🔎 Pistas:</b> “corrente de deslocamento”, “$E(t)$”, “resistor percorrido por $i(t)$”, “em termos de $\rho$”.</p>
+<p><b>🛠️ Método:</b> $i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}=\varepsilon_0 A\dfrac{dE}{dt}$.</p>
+<ol><li>Escreva $E$: capacitor $E=V/d$ ou $q/(\varepsilon_0A)$; condutor $E=\rho J=\rho i/A$.</li><li>Fluxo $\Phi_E=EA$.</li><li>Derive e multiplique por $\varepsilon_0$.</li></ol>
+<p class="small"><b>⚠️ Armadilha:</b> usar $dq/dt$ dentro do resistor (lá não há acúmulo de carga). <span class="src">Ex.: Simulado 1S2026, Q4</span></p>
+</div>
+<div class="mg" data-cat="rl" data-titulo="RL: i(t), tempo para atingir uma fração, energia">
+<p><b>🔎 Pistas:</b> “chave fechada em $t=0$”, “quanto tempo até a corrente atingir…”, “constante de tempo”, “energia armazenada no indutor”.</p>
+<p><b>🛠️ Método:</b> lei das malhas → EDO de 1ª ordem → exponencial com $\tau=L/R$.</p>
+<ol><li>Malha: $\varepsilon-Ri-L\dfrac{di}{dt}=0$.</li><li>Condição inicial pela continuidade de $i$ no indutor.</li><li>$i=i_\infty+(i_0-i_\infty)e^{-t/\tau}$.</li><li>Isole $t$ com $\ln$.</li></ol>
+</div>
+<div class="mg" data-cat="rl" data-titulo="RL: a chave muda, valores em t=0⁺ e t→∞">
+<p><b>🔎 Pistas:</b> “imediatamente após”, “muito tempo depois”, “tensão no indutor logo após”, circuito com vários resistores.</p>
+<p><b>🛠️ Método:</b> $0^+$: o indutor mantém a corrente que tinha (fonte de corrente). $\infty$: indutor = fio.</p>
+<ol><li>Antes da mudança: regime (indutor = fio), calcule $i_L$.</li><li>Em $0^+$: mesma $i_L$; resolva o resto do circuito.</li><li>$\tau=L/R_{\text{eq}}$ visto pelos terminais do indutor.</li></ol>
+</div>
+<div class="mg" data-cat="lc" data-titulo="LC: frequência, carga/corrente máximas, divisão de energia">
+<p><b>🔎 Pistas:</b> “capacitor carregado é ligado a um indutor”, “frequência de oscilação”, “corrente máxima”, “quando a energia se divide igualmente”.</p>
+<p><b>🛠️ Método:</b> $\omega=1/\sqrt{LC}$ + conservação de energia.</p>
+<ol><li>$U=\dfrac{Q^2}{2C}=\dfrac12LI_{\max}^2$, logo $I_{\max}=\omega Q$.</li><li>Divisão de energia: $\dfrac{q^2}{2C}=$ fração de $U$ → $q$.</li><li>Instante: $\cos\omega t=q/Q$.</li></ol>
+</div>
+<div class="mg" data-cat="lc" data-titulo="LC/RLC: escrever q(t) e i(t) a partir das condições iniciais">
+<p><b>🔎 Pistas:</b> “escreva $q(t)$”, “em $t=0$ a corrente é…”, “resistência pequena”, “amplitude cai”.</p>
+<p><b>🛠️ Método:</b> EDO $Lq''+Rq'+q/C=0$ → solução oscilante → ajuste $Q$ e $\phi$.</p>
+<ol><li>LC: $q=Q\cos(\omega t+\phi)$.</li><li>$q(0)=Q\cos\phi$ e $i(0)=-\omega Q\sin\phi$: duas equações para $Q$ e $\phi$.</li><li>RLC: multiplique por $e^{-Rt/2L}$ e use $\omega'$.</li></ol>
+</div>
+
+<!-- ============ ESTRATÉGIA: QUIZ DE MÉTODO ============ -->
+<div class="mq" data-cat="bs"><div class="p">Determine $\vec B$ no centro de uma espira em forma de triângulo equilátero de lado $a$, com corrente $i$.</div><ol>
+<li class="ok">Biot–Savart por trechos: três fios finitos, cada um com a fórmula dos ângulos, e somar (todos no mesmo sentido).</li>
+<li>Ampère com uma amperiana triangular.</li>
+<li>Usar $\mu_0 i/2R$ com $R$ = distância do centro ao vértice.</li>
+<li>Faraday, porque a espira é fechada.</li></ol>
+<div class="e">Não há simetria que deixe $B$ constante ao longo de alguma curva, então Ampère não resolve. Cada lado é um fio finito a distância $d=\dfrac{a}{2\sqrt3}$ do centro, com ângulos de $\pm60^\circ$. A fórmula $\mu_0 i/2R$ só vale para espira circular.</div></div>
+
+<div class="mq" data-cat="amp"><div class="p">Casca cilíndrica longa ($a\lt r\lt b$) com corrente $i$ uniforme. Pede-se $B$ num ponto com $a\lt r\lt b$.</div><ol>
+<li class="ok">Ampère com círculo de raio $r$; $i_{\text{env}}=i\dfrac{r^2-a^2}{b^2-a^2}$.</li>
+<li>Ampère com $i_{\text{env}}=i\dfrac{r^2}{b^2}$.</li>
+<li>Biot–Savart integrando sobre a seção.</li>
+<li>$B=0$, porque o ponto está dentro do condutor.</li></ol>
+<div class="e">Simetria cilíndrica, então Ampère. A corrente envolvida é proporcional à área do <b>anel</b> entre $a$ e $r$, não ao disco inteiro (o buraco não conduz). Só é zero para $r\lt a$.</div></div>
+
+<div class="mq" data-cat="amp"><div class="p">A figura mostra 4 fios longos e uma curva fechada $C$ envolvendo dois deles. Pede-se $\oint_C\vec B\cdot d\vec l$.</div><ol>
+<li class="ok">Somar as correntes que atravessam $C$, com sinal pela regra da mão direita, e multiplicar por $\mu_0$.</li>
+<li>Calcular $B$ de cada fio sobre a curva e integrar.</li>
+<li>Somar as correntes dos 4 fios.</li>
+<li>É zero, porque a curva não é um círculo.</li></ol>
+<div class="e">A lei de Ampère vale para <b>qualquer</b> curva; só para isolar $B$ é que precisa simetria. Fios fora da curva contribuem zero para a integral (embora gerem campo sobre ela).</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Uma espira quadrada de lado $\ell$ e resistência $R$ sai com velocidade $v$ de uma região de campo uniforme $B$. Pede-se a corrente.</div><ol>
+<li class="ok">Faraday com área variável: $\varepsilon=B\ell v$, $i=B\ell v/R$, enquanto a espira estiver parcialmente no campo.</li>
+<li>Faraday com $B(t)$: $\varepsilon=\ell^2\,dB/dt$.</li>
+<li>$i=0$ sempre, porque $B$ é constante.</li>
+<li>Ampère–Maxwell.</li></ol>
+<div class="e">O campo é constante, mas a <b>área com campo</b> diminui a $\ell v$ por segundo. Antes de sair (totalmente dentro) e depois de sair (totalmente fora), o fluxo é constante e $i=0$.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Um solenoide longo de raio $R$ tem $i(t)=i_0\sin\omega t$. Pede-se o campo elétrico a uma distância $r\lt R$ do eixo.</div><ol>
+<li class="ok">Faraday com círculo coaxial: $E\,2\pi r=\pi r^2\dfrac{dB}{dt}$ com $B=\mu_0 n i(t)$.</li>
+<li>Gauss: $E=\dfrac{q}{2\pi\varepsilon_0 r L}$.</li>
+<li>Ampère–Maxwell entre as espiras.</li>
+<li>$E=0$, porque não há cargas.</li></ol>
+<div class="e">É $\vec E$ <b>induzido</b> por $\vec B$ variável. Ele não vem de cargas; suas linhas são círculos fechados. Resultado: $E=\dfrac{r}{2}\mu_0 n i_0\omega\cos\omega t$.</div></div>
+
+<div class="mq" data-cat="max"><div class="p">Capacitor de placas circulares sendo carregado por corrente $i$. Pede-se $B$ entre as placas a uma distância $r$ do eixo.</div><ol>
+<li class="ok">Ampère–Maxwell com círculo de raio $r$: só a corrente de deslocamento atravessa.</li>
+<li>Ampère com $i_{\text{env}}=0$, então $B=0$.</li>
+<li>Biot–Savart com os fios de alimentação.</li>
+<li>Faraday, pois o campo elétrico varia.</li></ol>
+<div class="e">É o caso clássico que motivou Maxwell. Entre as placas $i_{\text{cond}}=0$, mas $\Phi_E$ varia: $i_d=\varepsilon_0\,d\Phi_E/dt$. Faraday trata de $B$ variável induzindo $E$, que é o oposto.</div></div>
+
+<div class="mq" data-cat="rl"><div class="p">Circuito RL ligado a uma bateria em $t=0$. Quanto tempo até a corrente atingir 90% do valor final?</div><ol>
+<li class="ok">$1-e^{-t/\tau}=0{,}9$, então $t=\tau\ln10$ com $\tau=L/R$.</li>
+<li>$t=0{,}9\,\tau$.</li>
+<li>$e^{-t/\tau}=0{,}9$, então $t=\tau\ln(10/9)$.</li>
+<li>$t=\tau\ln 2$.</li></ol>
+<div class="e">Ao ligar, $i=i_f(1-e^{-t/\tau})$. Com $i/i_f=0{,}9$: $e^{-t/\tau}=0{,}1$, logo $t=\tau\ln10\approx2{,}3\,\tau$. A opção $\ln(10/9)$ seria o tempo para a corrente <b>cair</b> 10% numa descarga.</div></div>
+
+<div class="mq" data-cat="lc"><div class="p">Circuito LC: qual a carga no capacitor no instante em que a energia magnética é o triplo da elétrica?</div><ol>
+<li class="ok">Conservação: $U_E+3U_E=\dfrac{Q^2}{2C}$, então $U_E=\dfrac U4$ e $q=\dfrac Q2$.</li>
+<li>$q=\dfrac Q3$.</li>
+<li>$q=\dfrac{Q}{\sqrt3}$.</li>
+<li>Resolver a EDO completa com condições iniciais.</li></ol>
+<div class="e">Não precisa de $q(t)$: a energia total é constante. $\dfrac{q^2}{2C}=\dfrac14\dfrac{Q^2}{2C}$ dá $q=Q/2$. Regra geral: $U_B=nU_E$ implica $q=Q/\sqrt{n+1}$.</div></div>
+
+<div class="mq" data-cat="bs"><div class="p">Um fio infinito tem uma dobra de $90^\circ$. P está sobre o prolongamento de um dos ramos, a distância $d$ do outro ramo (P na perpendicular que passa pela dobra). Pede-se $B$ em P.</div><ol>
+<li class="ok">Biot–Savart: o ramo alinhado com P dá zero; o outro é semi-infinito: $\dfrac{\mu_0 i}{4\pi d}$.</li>
+<li>$\dfrac{\mu_0 i}{2\pi d}$ (fio infinito).</li>
+<li>Ampère com círculo em volta da dobra.</li>
+<li>$\dfrac{\mu_0 i}{2\pi d}$ multiplicado por 2 (dois ramos).</li></ol>
+<div class="e">No ramo alinhado, $d\vec l\parallel\hat r$ e o produto vetorial é zero. O outro ramo é metade de um fio infinito visto da perpendicular pela ponta: metade de $\mu_0 i/2\pi d$.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Uma bobina de $N$ espiras e área $A$ gira com velocidade angular $\omega$ num campo uniforme $B$. Pede-se a fem máxima.</div><ol>
+<li class="ok">$\Phi=NBA\cos\omega t$, $\;\varepsilon=NBA\omega\sin\omega t$, $\;\varepsilon_{\max}=NBA\omega$.</li>
+<li>$\varepsilon=BLv$ com $v=\omega R$.</li>
+<li>$\varepsilon=0$, pois $B$ e $A$ são constantes.</li>
+<li>$\varepsilon=NBA$.</li></ol>
+<div class="e">O que muda é o <b>ângulo</b> entre $\vec B$ e a normal. A derivada de $\cos\omega t$ traz o fator $\omega$.</div></div>
+
+<div class="mq" data-cat="amp"><div class="p">Cabo coaxial: condutor interno com $+i$ e casca externa com $-i$. Pede-se $B$ fora do cabo.</div><ol>
+<li class="ok">Ampère com círculo envolvendo tudo: $i_{\text{env}}=i-i=0$, então $B=0$.</li>
+<li>$\dfrac{\mu_0 i}{2\pi r}$.</li>
+<li>$\dfrac{\mu_0 (2i)}{2\pi r}$.</li>
+<li>Biot–Savart, pois são dois condutores.</li></ol>
+<div class="e">Com simetria cilíndrica, $\oint=B\,2\pi r$. Corrente total envolvida nula, então $B=0$. Aqui sim $\oint=0$ implica $B=0$, porque $B$ é constante sobre o círculo.</div></div>
+
+<div class="mq" data-cat="max"><div class="p">Num capacitor, a carga é $q(t)$. Qual é a corrente de deslocamento total entre as placas?</div><ol>
+<li class="ok">$i_d=\dfrac{dq}{dt}$, igual à corrente nos fios.</li>
+<li>$i_d=\varepsilon_0\,\dfrac{dq}{dt}$.</li>
+<li>$i_d=0$, porque não passa carga entre as placas.</li>
+<li>$i_d=\dfrac{q}{\varepsilon_0 A}$.</li></ol>
+<div class="e">$\Phi_E=EA=\dfrac{q}{\varepsilon_0}$, então $i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}=\dfrac{dq}{dt}$. É isso que garante a continuidade da corrente. Esse atalho vale para o capacitor inteiro, não para pedaços nem para condutores.</div></div>
+
+<div class="mq" data-cat="rl"><div class="p">Bateria $\varepsilon$, resistor $R$ e indutor $L$ em série; chave fechada em $t=0$. Qual a tensão no indutor imediatamente depois?</div><ol>
+<li class="ok">$V_L=\varepsilon$, porque $i(0^+)=0$ e não há queda no resistor.</li>
+<li>$V_L=0$, porque o indutor é um fio.</li>
+<li>$V_L=\varepsilon/2$.</li>
+<li>$V_L=Ri(0)=\varepsilon$, com $i(0)=\varepsilon/R$.</li></ol>
+<div class="e">A corrente no indutor não salta: $i(0^+)=0$. Então $V_R=0$ e toda a fem fica sobre o indutor: $L\,di/dt=\varepsilon$. “Indutor = fio” só vale muito tempo depois.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Um fio infinito com corrente $i(t)$ está no plano de uma espira retangular ($b$ paralelo ao fio, de $r=a$ até $r=a+w$). Pede-se a fem na espira.</div><ol>
+<li class="ok">Integrar o fluxo em faixas: $\Phi=\displaystyle\int_a^{a+w}\frac{\mu_0 i}{2\pi r}b\,dr=\frac{\mu_0 i b}{2\pi}\ln\frac{a+w}{a}$, depois derivar.</li>
+<li>$\Phi=BA$ com $B$ no centro da espira.</li>
+<li>$\Phi=\dfrac{\mu_0 i}{2\pi a}\,bw$.</li>
+<li>Ampère–Maxwell.</li></ol>
+<div class="e">$B$ não é uniforme ($\propto1/r$), então $\Phi\neq BA$. Faixas paralelas ao fio têm $B$ constante; some (integre) as faixas. Depois $\varepsilon=-\dfrac{\mu_0 b}{2\pi}\ln\dfrac{a+w}{a}\,\dfrac{di}{dt}$.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Pede-se a autoindutância de um toroide de $N$ espiras com seção retangular (raios $a$ e $b$, altura $h$).</div><ol>
+<li class="ok">$B=\dfrac{\mu_0 N i}{2\pi r}$ por Ampère; $\Phi=\displaystyle\int_a^b B\,h\,dr$; $L=\dfrac{N\Phi}{i}=\dfrac{\mu_0N^2h}{2\pi}\ln\dfrac ba$.</li>
+<li>$L=\mu_0 n^2 A\ell$ (solenoide) direto.</li>
+<li>$L=\dfrac{\varepsilon}{i}$.</li>
+<li>Biot–Savart espira por espira.</li></ol>
+<div class="e">Roteiro de indutância: suponha corrente $i$, ache $B$ (Ampère), calcule o fluxo por espira (integral, pois $B\propto1/r$), multiplique por $N$ e divida por $i$.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Duas bobinas próximas: a corrente na bobina 1 varia como $i_1(t)$. Pede-se a fem na bobina 2.</div><ol>
+<li class="ok">Indutância mútua: $\varepsilon_2=-M\dfrac{di_1}{dt}$, com $M=\dfrac{N_2\Phi_{21}}{i_1}$.</li>
+<li>$\varepsilon_2=-L_2\dfrac{di_1}{dt}$.</li>
+<li>$\varepsilon_2=0$, pois não há corrente na bobina 2.</li>
+<li>$\varepsilon_2=M i_1$.</li></ol>
+<div class="e">O fluxo na bobina 2 é criado pela corrente da bobina 1; é Faraday com o fluxo escrito como $Mi_1$. A fem existe mesmo com o circuito 2 aberto.</div></div>
+
+<div class="mq" data-cat="bs"><div class="p">Um fio forma um arco de $90^\circ$ (raio $R$) ligado a dois trechos retos radiais (que apontam para o centro C). Pede-se $B$ em C.</div><ol>
+<li class="ok">Trechos radiais dão zero; arco: $\dfrac{\mu_0 i(\pi/2)}{4\pi R}=\dfrac{\mu_0 i}{8R}$.</li>
+<li>$\dfrac{\mu_0 i}{2R}\cdot\dfrac14$ mais a contribuição dos trechos retos como semirretas.</li>
+<li>$\dfrac{\mu_0 i}{4R}$.</li>
+<li>Ampère com o próprio arco.</li></ol>
+<div class="e">Trechos radiais apontam para C: $d\vec l\parallel\hat r$, zero. Sobra o arco com $\theta=\pi/2$. Isso é igual a $\tfrac14$ de $\mu_0 i/2R$, mas sem os trechos retos somados.</div></div>
+
+<div class="mq" data-cat="lc"><div class="p">Num circuito LC, quer-se dobrar o período de oscilação mantendo $L$. O que fazer com $C$?</div><ol>
+<li class="ok">Multiplicar $C$ por 4.</li>
+<li>Multiplicar $C$ por 2.</li>
+<li>Dividir $C$ por 4.</li>
+<li>Não é possível sem mudar $L$.</li></ol>
+<div class="e">$T=2\pi\sqrt{LC}$; para $T\to2T$, é preciso $LC\to4LC$.</div></div>
+
+<div class="mq" data-cat="lc"><div class="p">Circuito RLC sem fonte com $R$ pequeno. Como cai a amplitude da carga?</div><ol>
+<li class="ok">$Q(t)=Q_0e^{-Rt/2L}$, oscilando com $\omega'\approx1/\sqrt{LC}$.</li>
+<li>$Q(t)=Q_0e^{-t/RC}$.</li>
+<li>$Q(t)=Q_0e^{-Rt/L}$.</li>
+<li>Linearmente com o tempo.</li></ol>
+<div class="e">EDO $Lq''+Rq'+q/C=0$: a solução subamortecida tem envoltória $e^{-Rt/2L}$. A <b>energia</b> (que é $\propto Q^2$) cai com $e^{-Rt/L}$; não confunda as duas.</div></div>
+
+<div class="mq" data-cat="amp"><div class="p">Placa condutora infinita com densidade linear de corrente $K$ (A/m). Pede-se $B$ a uma distância $d$ da placa.</div><ol>
+<li class="ok">Ampère com retângulo atravessando a placa: $2B\ell=\mu_0K\ell$, então $B=\mu_0K/2$ (não depende de $d$).</li>
+<li>Fio infinito: $\dfrac{\mu_0 K}{2\pi d}$.</li>
+<li>Ampère com círculo em volta da placa.</li>
+<li>$B=\mu_0 K$.</li></ol>
+<div class="e">Simetria planar: $B$ é paralelo à placa e tem o mesmo módulo dos dois lados. Os dois lados do retângulo paralelos à placa contribuem; os perpendiculares, não.</div></div>
+
+<div class="mq" data-cat="far"><div class="p">Solenoide de raio $R$ com $B$ crescendo a taxa $k$. Pede-se $E$ induzido a uma distância $r\gt R$ do eixo.</div><ol>
+<li class="ok">$E\,2\pi r=\pi R^2k$, então $E=\dfrac{R^2k}{2r}$.</li>
+<li>$E\,2\pi r=\pi r^2k$, então $E=\dfrac{rk}{2}$.</li>
+<li>$E=0$, porque fora do solenoide $B=0$.</li>
+<li>$E=\dfrac{Rk}{2}$, constante.</li></ol>
+<div class="e">Fora do solenoide $B=0$, mas o círculo de raio $r$ ainda <b>envolve</b> fluxo variável (o de dentro, área $\pi R^2$). Por isso existe $E$ induzido fora.</div></div>
+
+<div class="mq" data-cat="rl"><div class="p">Um indutor com corrente $i_0$ é ligado só a um resistor $R$ em $t=0$. Quanta energia o resistor dissipa até a corrente zerar?</div><ol>
+<li class="ok">Toda a energia do indutor: $\tfrac12Li_0^2$.</li>
+<li>$Ri_0^2\,\tau$.</li>
+<li>Metade: $\tfrac14Li_0^2$.</li>
+<li>Zero, porque não há fonte.</li></ol>
+<div class="e">Não há fonte; a energia magnética armazenada vira calor. Conferindo pela integral: $\int_0^\infty Ri_0^2e^{-2t/\tau}dt=Ri_0^2\dfrac{\tau}{2}=\tfrac12Li_0^2$ ✔.</div></div>
+
+<div class="mq" data-cat="max"><div class="p">Resistor cilíndrico (resistividade $\rho$, seção $A$) percorrido por $i(t)$. Pede-se $i_d$ dentro dele.</div><ol>
+<li class="ok">$E=\rho J=\rho i/A$; $\Phi_E=EA=\rho i$; $i_d=\varepsilon_0\rho\,\dfrac{di}{dt}$.</li>
+<li>$i_d=\dfrac{dq}{dt}=i$, igual ao capacitor.</li>
+<li>$E=\dfrac{q}{\varepsilon_0A}$ e derivar.</li>
+<li>$i_d=0$ sempre em condutores.</li></ol>
+<div class="e">Num condutor o campo vem da lei de Ohm local, não de carga acumulada. $i_d$ é minúscula ($\varepsilon_0\rho\sim10^{-19}$ s), mas não é zero se $i$ varia.</div></div>
+
+<div class="mq" data-cat="bs"><div class="p">Pede-se $B$ num ponto a distância $d$ de um fio finito de comprimento $L$, sobre a mediatriz, e o enunciado diz “use Biot–Savart e integre”.</div><ol>
+<li class="ok">Fio no eixo $x$, $d\vec l=dx\,\hat x$, $\vec r=(-x,d)$; $d\vec l\times\vec r=d\,dx\,\hat z$; integrar $\displaystyle\int_{-L/2}^{L/2}\frac{d\,dx}{(x^2+d^2)^{3/2}}$.</li>
+<li>Ampère com círculo de raio $d$: $B=\dfrac{\mu_0 i}{2\pi d}$.</li>
+<li>Integrar $\displaystyle\int\frac{dx}{x^2+d^2}$ sem o produto vetorial.</li>
+<li>Usar o fio infinito e multiplicar por $L$.</li></ol>
+<div class="e">Fio finito não tem simetria para Ampère. O produto vetorial dá o fator $d$ (que é o $\sin$ do ângulo vezes $r$) e o denominador vira $r^3$. Resultado: $\dfrac{\mu_0 i}{2\pi d}\dfrac{L}{\sqrt{L^2+4d^2}}$.</div></div>
+
+<!-- ============ ESTRATÉGIA: PASSO A PASSO ============ -->
+<div class="ps" data-id="ps-grampo" data-cat="bs" data-titulo="Grampo: duas semirretas + semicírculo">
+<div class="q">Um fio longo forma um “grampo”: duas semirretas paralelas, separadas por $2R$, ligadas por um semicírculo de raio $R$. Corrente $i$. Determine $B$ no centro P do semicírculo.</div>
+<div class="pst"><div class="ask">Qual lei usar?</div><ol>
+<li class="ok">Biot–Savart, trecho por trecho.</li>
+<li>Ampère com um círculo de raio $R$ centrado em P.<i class="fb">O grampo não tem simetria: $B$ não é constante sobre o círculo, então não dá para tirar $B$ da integral.</i></li>
+<li>Fórmula do fio infinito $\mu_0 i/2\pi R$ para cada semirreta.<i class="fb">Cada semirreta é só <b>metade</b> de um fio infinito visto de P.</i></li></ol>
+<div class="do">Geometria sem simetria: Biot–Savart. Divida em semicírculo + semirreta de cima + semirreta de baixo.</div></div>
+<div class="pst"><div class="ask">Campo do semicírculo em P?</div><ol>
+<li class="ok">$\dfrac{\mu_0 i}{4R}$</li>
+<li>$\dfrac{\mu_0 i}{2R}$<i class="fb">Isso é a espira <b>inteira</b>. O semicírculo tem metade do comprimento.</i></li>
+<li>$\dfrac{\mu_0 i}{2\pi R}$<i class="fb">Essa é a fórmula do fio reto infinito, não de um arco.</i></li></ol>
+<div class="do">Arco com $\theta=\pi$: $B_{\text{arco}}=\dfrac{\mu_0 i\,\pi}{4\pi R}=\dfrac{\mu_0 i}{4R}$.</div></div>
+<div class="pst"><div class="ask">Campo de <b>cada</b> semirreta em P? (P está na perpendicular que passa pela ponta de cada uma, a distância $R$.)</div><ol>
+<li class="ok">$\dfrac{\mu_0 i}{4\pi R}$</li>
+<li>$0$, porque P está alinhado com a ponta.<i class="fb">P está na <b>perpendicular</b> pela ponta, não sobre o prolongamento do fio. Só dá zero se $d\vec l\parallel\hat r$.</i></li>
+<li>$\dfrac{\mu_0 i}{2\pi R}$<i class="fb">Isso seria um fio infinito nos dois sentidos. Aqui só existe metade.</i></li></ol>
+<div class="do">Fio finito com $\theta_1=0$ e $\theta_2=90^\circ$: $B=\dfrac{\mu_0 i}{4\pi R}(\sin90^\circ-\sin0)=\dfrac{\mu_0 i}{4\pi R}$.</div></div>
+<div class="pst"><div class="ask">Como combinar os sentidos das três contribuições?</div><ol>
+<li class="ok">As três apontam no mesmo sentido: somam.</li>
+<li>As semirretas têm correntes opostas, então se cancelam; sobra só o semicírculo.<i class="fb">Correntes opostas, mas <b>uma de cada lado</b> de P. Pela mão direita, as duas geram campo no mesmo sentido em P (como dois fios de uma espira).</i></li>
+<li>O semicírculo é oposto às semirretas.<i class="fb">Seguindo a corrente: desce por uma semirreta, contorna o arco e volta pela outra. Ela circula P sempre no mesmo sentido, então todas as contribuições têm o mesmo sentido.</i></li></ol>
+<div class="do">A corrente “gira” em volta de P sempre no mesmo sentido, então tudo soma.</div></div>
+<div class="fim">$$B=\frac{\mu_0 i}{4R}+2\cdot\frac{\mu_0 i}{4\pi R}=\boxed{\frac{\mu_0 i}{4\pi R}(\pi+2)}$$ perpendicular ao plano do grampo, com o sentido dado pela mão direita.</div>
+</div>
+
+<div class="ps" data-id="ps-fiofinito" data-cat="bs" data-titulo="Fio finito na mediatriz (integral de Biot–Savart)">
+<div class="q">Fio reto de comprimento $L$ com corrente $i$ no sentido $+x$, centrado na origem. Determine $\vec B$ no ponto P $=(0,d,0)$ <b>integrando</b> Biot–Savart.</div>
+<div class="pst"><div class="ask">Como escrever $d\vec l$ e $\vec r$ (do elemento até P)?</div><ol>
+<li class="ok">$d\vec l=dx\,\hat x$ e $\vec r=(0,d)-(x,0)=(-x,\,d)$.</li>
+<li>$d\vec l=dx\,\hat x$ e $\vec r=(x,\,-d)$.<i class="fb">Esse vetor vai de P até o fio. Em Biot–Savart, $\vec r$ vai da <b>fonte</b> até o <b>ponto</b>: chegada menos saída.</i></li>
+<li>$d\vec l=d\,\hat y$ e $\vec r=x\,\hat x$.<i class="fb">$d\vec l$ aponta ao longo do fio (no sentido da corrente), que está no eixo $x$.</i></li></ol>
+<div class="do">$|\vec r|=\sqrt{x^2+d^2}$, com $x$ variando de $-L/2$ a $L/2$.</div></div>
+<div class="pst"><div class="ask">Quanto vale $d\vec l\times\vec r$?</div><ol>
+<li class="ok">$d\,dx\;\hat z$</li>
+<li>$-x\,dx\;\hat z$<i class="fb">$\hat x\times\hat x=0$; só a componente $d\,\hat y$ de $\vec r$ contribui: $\hat x\times\hat y=\hat z$.</i></li>
+<li>$\sqrt{x^2+d^2}\,dx\;\hat z$<i class="fb">O módulo do produto vetorial é $dl\,r\sin\alpha$, e $r\sin\alpha=d$ (a distância perpendicular), não $r$.</i></li></ol>
+<div class="do">$\hat x\times(-x\hat x+d\hat y)=d\,\hat z$. Então $d\vec B=\dfrac{\mu_0 i}{4\pi}\dfrac{d\,dx}{(x^2+d^2)^{3/2}}\hat z$.</div></div>
+<div class="pst"><div class="ask">Qual o resultado da integral $\displaystyle\int_{-L/2}^{L/2}\frac{dx}{(x^2+d^2)^{3/2}}$?</div><ol>
+<li class="ok">$\left[\dfrac{x}{d^2\sqrt{x^2+d^2}}\right]_{-L/2}^{L/2}=\dfrac{L}{d^2\sqrt{d^2+L^2/4}}$</li>
+<li>$\dfrac{1}{d}\arctan\dfrac{L}{2d}$<i class="fb">Essa é a integral de $\dfrac{1}{x^2+d^2}$ (expoente 1). Aqui o expoente é $3/2$: use $x=d\tan\theta$.</i></li>
+<li>$\dfrac{L}{d^3}$<i class="fb">Isso seria tratar $(x^2+d^2)$ como se fosse $d^2$, o que só vale se $L\ll d$.</i></li></ol>
+<div class="do">Substituição $x=d\tan\theta$: $\displaystyle\int\frac{d\sec^2\theta\,d\theta}{d^3\sec^3\theta}=\frac{\sin\theta}{d^2}=\frac{x}{d^2\sqrt{x^2+d^2}}$.</div></div>
+<div class="pst"><div class="ask">Como conferir o resultado?</div><ol>
+<li class="ok">Fazer $L\to\infty$ e ver se dá $\dfrac{\mu_0 i}{2\pi d}$.</li>
+<li>Fazer $d\to0$ e ver se dá zero.<i class="fb">Perto do fio o campo cresce sem limite, não vai a zero. O teste certo é o limite do fio infinito.</i></li>
+<li>Não há como conferir.<i class="fb">Sempre teste um limite conhecido: $L\to\infty$ deve reproduzir o fio infinito.</i></li></ol>
+<div class="do">$\dfrac{L}{\sqrt{L^2+4d^2}}\to1$ quando $L\to\infty$, e sobra $\dfrac{\mu_0 i}{2\pi d}$ ✔.</div></div>
+<div class="fim">$$\vec B=\frac{\mu_0 i\,d}{4\pi}\cdot\frac{L}{d^2\sqrt{d^2+L^2/4}}\hat z=\boxed{\frac{\mu_0 i}{2\pi d}\,\frac{L}{\sqrt{L^2+4d^2}}\;\hat z}$$</div>
+</div>
+
+<div class="ps" data-id="ps-cilJ" data-cat="amp" data-titulo="Cilindro com J = J₀ r/R (dentro e fora)">
+<div class="q">Um fio cilíndrico longo de raio $R$ tem densidade de corrente $J(r)=J_0\dfrac{r}{R}$ ao longo do eixo. Determine $B(r)$ para $r\lt R$ e $r\gt R$.</div>
+<div class="pst"><div class="ask">Qual lei usar?</div><ol>
+<li class="ok">Ampère: a simetria cilíndrica garante $B$ constante sobre círculos coaxiais.</li>
+<li>Biot–Savart, porque $J$ não é uniforme.<i class="fb">$J$ depender só de $r$ <b>mantém</b> a simetria cilíndrica. Biot–Savart funcionaria, mas seria muito mais trabalhoso.</i></li>
+<li>Gauss.<i class="fb">Gauss é para campo elétrico e carga. Para $B$ e corrente, o análogo com curva fechada é Ampère.</i></li></ol>
+<div class="do">Amperiana: círculo de raio $r$ coaxial. $\vec B$ é tangente e constante: $\oint\vec B\cdot d\vec l=B\,2\pi r$.</div></div>
+<div class="pst"><div class="ask">Corrente envolvida para $r\lt R$?</div><ol>
+<li class="ok">$\displaystyle\int_0^r J_0\frac{r'}{R}\,2\pi r'\,dr'=\frac{2\pi J_0r^3}{3R}$</li>
+<li>$J\cdot\pi r^2=J_0\dfrac{r}{R}\pi r^2$<i class="fb">Só pode multiplicar $J$ pela área se $J$ for <b>uniforme</b>. Aqui $J$ cresce com $r$: some anéis de área $2\pi r'dr'$.</i></li>
+<li>$i_{\text{total}}\dfrac{r^2}{R^2}$<i class="fb">Proporção de áreas só vale com $J$ uniforme.</i></li></ol>
+<div class="do">Anel de raio $r'$ e espessura $dr'$: $di=J\,2\pi r'dr'$. Integrando: $i_{\text{env}}=\dfrac{2\pi J_0r^3}{3R}$.</div></div>
+<div class="pst"><div class="ask">Então $B$ para $r\lt R$ é…</div><ol>
+<li class="ok">$\dfrac{\mu_0J_0r^2}{3R}$</li>
+<li>$\dfrac{\mu_0J_0r}{2}$<i class="fb">Esse é o resultado para $J$ uniforme igual a $J_0$. Refaça com $i_{\text{env}}\propto r^3$.</i></li>
+<li>$\dfrac{\mu_0J_0r^3}{3R}$<i class="fb">Faltou dividir por $2\pi r$ do lado esquerdo.</i></li></ol>
+<div class="do">$B\,2\pi r=\mu_0\dfrac{2\pi J_0r^3}{3R}$, então $B=\dfrac{\mu_0J_0r^2}{3R}$.</div></div>
+<div class="pst"><div class="ask">E para $r\gt R$?</div><ol>
+<li class="ok">$i_{\text{env}}=\dfrac{2\pi J_0R^2}{3}$ (toda a corrente), então $B=\dfrac{\mu_0J_0R^2}{3r}$.</li>
+<li>$B=0$, porque fora do fio não há corrente.<i class="fb">A amperiana de raio $r\gt R$ envolve toda a corrente do fio; o que importa é a corrente <b>atravessando</b> a curva, não a corrente sobre ela.</i></li>
+<li>A mesma expressão de dentro.<i class="fb">Fora, $i_{\text{env}}$ para de crescer em $r=R$.</i></li></ol>
+<div class="do">Conferência: em $r=R$ as duas dão $\dfrac{\mu_0J_0R}{3}$, campo contínuo ✔.</div></div>
+<div class="fim">$$B(r)=\begin{cases}\dfrac{\mu_0J_0r^2}{3R}, & r\lt R\\[2mm]\dfrac{\mu_0J_0R^2}{3r}, & r\gt R\end{cases}$$</div>
+</div>
+
+<div class="ps" data-id="ps-solenoide" data-cat="far" data-titulo="Espira em volta de um solenoide com B(t)">
+<div class="q">Um solenoide longo de raio $R$ tem campo interno $B(t)=B_0+kt$ (saindo da página, $k\gt0$). Uma espira circular de raio $a\gt R$, concêntrica, tem resistência $R_e$. Determine a corrente induzida, seu sentido e o campo $E$ induzido sobre a espira.</div>
+<div class="pst"><div class="ask">Qual lei?</div><ol>
+<li class="ok">Faraday: o fluxo através da espira varia no tempo.</li>
+<li>Nenhuma corrente: a espira está onde $B=0$.<i class="fb">O que importa é o fluxo <b>através</b> da espira, e ela envolve o solenoide inteiro.</i></li>
+<li>Ampère–Maxwell.<i class="fb">Aqui é $B$ variável induzindo $E$ (Faraday). Ampère–Maxwell é $E$ variável induzindo $B$.</i></li></ol>
+<div class="do">$\varepsilon=-\dfrac{d\Phi_B}{dt}$.</div></div>
+<div class="pst"><div class="ask">Qual o fluxo através da espira?</div><ol>
+<li class="ok">$\Phi=B(t)\,\pi R^2$</li>
+<li>$\Phi=B(t)\,\pi a^2$<i class="fb">Fora do solenoide $B\approx0$: só a área $\pi R^2$ tem campo.</i></li>
+<li>$\Phi=B(t)\,\pi(a^2-R^2)$<i class="fb">Essa é justamente a região <b>sem</b> campo.</i></li></ol>
+<div class="do">$\Phi=(B_0+kt)\pi R^2$.</div></div>
+<div class="pst"><div class="ask">fem e corrente?</div><ol>
+<li class="ok">$|\varepsilon|=k\pi R^2$, $\;i=\dfrac{k\pi R^2}{R_e}$</li>
+<li>$|\varepsilon|=(B_0+kt)\pi R^2$<i class="fb">fem é a <b>derivada</b> do fluxo, não o fluxo. $B_0$ some na derivada.</i></li>
+<li>$|\varepsilon|=k\pi a^2$<i class="fb">Área errada: use só a região com campo.</i></li></ol>
+<div class="do">$\dfrac{d\Phi}{dt}=k\pi R^2$ (constante), então a corrente é constante.</div></div>
+<div class="pst"><div class="ask">Sentido da corrente (vista de onde $B$ sai)?</div><ol>
+<li class="ok">Horário.</li>
+<li>Anti-horário.<i class="fb">Anti-horário criaria campo saindo, <b>reforçando</b> o aumento do fluxo. Lenz pede oposição à variação.</i></li>
+<li>Depende de $B_0$.<i class="fb">Só importa o sinal de $dB/dt$, que é $k\gt0$.</i></li></ol>
+<div class="do">Fluxo saindo aumentando, então o campo induzido aponta para dentro, o que exige corrente horária.</div></div>
+<div class="pst"><div class="ask">Módulo de $\vec E$ induzido sobre a espira ($r=a$)?</div><ol>
+<li class="ok">$E=\dfrac{\varepsilon}{2\pi a}=\dfrac{kR^2}{2a}$</li>
+<li>$E=\dfrac{ka}{2}$<i class="fb">Essa é a fórmula de <b>dentro</b> do solenoide ($r\lt R$).</i></li>
+<li>$E=0$, porque $B=0$ ali.<i class="fb">$\vec E$ induzido existe onde a curva envolve fluxo variável, mesmo que ali $B=0$.</i></li></ol>
+<div class="do">$\oint\vec E\cdot d\vec l=E\,2\pi a=\varepsilon$.</div></div>
+<div class="fim">$i=\dfrac{k\pi R^2}{R_e}$ (horário), $\;E=\dfrac{kR^2}{2a}$. Nenhuma das respostas depende de $B_0$.</div>
+</div>
+
+<div class="ps" data-id="ps-barra" data-cat="far" data-titulo="Barra freando nos trilhos">
+<div class="q">Uma barra de massa $m$ e comprimento $L$ desliza sem atrito sobre trilhos horizontais ligados por um resistor $R$, num campo $B$ uniforme vertical. Em $t=0$ sua velocidade é $v_0$ e nenhuma outra força atua. Determine $v(t)$.</div>
+<div class="pst"><div class="ask">fem induzida?</div><ol>
+<li class="ok">$\varepsilon=BLv$ (área do circuito cresce $Lv$ por segundo).</li>
+<li>$\varepsilon=0$, pois $B$ é constante.<i class="fb">$B$ é constante, mas a <b>área</b> do circuito muda.</i></li>
+<li>$\varepsilon=BLv_0$ para todo $t$.<i class="fb">A velocidade vai mudar; a fem acompanha $v(t)$.</i></li></ol>
+<div class="do">$\Phi=BLx$, então $\varepsilon=BL\dfrac{dx}{dt}=BLv$ e $i=\dfrac{BLv}{R}$.</div></div>
+<div class="pst"><div class="ask">Força magnética sobre a barra?</div><ol>
+<li class="ok">$F=iLB=\dfrac{B^2L^2v}{R}$, oposta a $\vec v$.</li>
+<li>$F=iLB$ a favor de $\vec v$.<i class="fb">Lenz: a força induzida se opõe ao movimento que a gera. Se fosse a favor, a barra aceleraria sozinha (energia do nada).</i></li>
+<li>$F=qvB$ com $q$ a carga da barra.<i class="fb">A barra é neutra; a força é sobre a corrente: $\vec F=i\vec L\times\vec B$.</i></li></ol>
+<div class="do">$F=\dfrac{B^2L^2}{R}v$, freando.</div></div>
+<div class="pst"><div class="ask">Equação de movimento?</div><ol>
+<li class="ok">$m\dfrac{dv}{dt}=-\dfrac{B^2L^2}{R}v$</li>
+<li>$m\dfrac{dv}{dt}=-\dfrac{B^2L^2v_0}{R}$ (desaceleração constante).<i class="fb">A força depende de $v(t)$, não de $v_0$: ela diminui conforme a barra freia.</i></li>
+<li>$\tfrac12mv^2=\varepsilon i\,t$<i class="fb">A potência dissipada não é constante; energia ajuda a conferir, mas não dá $v(t)$ assim.</i></li></ol>
+<div class="do">EDO de 1ª ordem, igual à de um RL: taxa proporcional ao próprio valor.</div></div>
+<div class="pst"><div class="ask">Solução?</div><ol>
+<li class="ok">$v=v_0e^{-t/\tau}$, $\;\tau=\dfrac{mR}{B^2L^2}$</li>
+<li>$v=v_0-\dfrac{B^2L^2}{mR}t$<i class="fb">Isso seria desaceleração constante. Com força $\propto v$, a solução é exponencial.</i></li>
+<li>$v=v_0e^{-t\,mR/B^2L^2}$<i class="fb">Constante de tempo invertida. Cheque as unidades: $\tau$ deve sair em segundos, e $\dfrac{mR}{B^2L^2}$ sai em s.</i></li></ol>
+<div class="do">Separando variáveis: $\dfrac{dv}{v}=-\dfrac{B^2L^2}{mR}dt$, então $\ln\dfrac{v}{v_0}=-\dfrac{t}{\tau}$.</div></div>
+<div class="fim">$v(t)=v_0e^{-B^2L^2t/mR}$. Distância total até parar: $v_0\tau=\dfrac{mRv_0}{B^2L^2}$. Calor no resistor: $\tfrac12mv_0^2$.</div>
+</div>
+
+<div class="ps" data-id="ps-capacitor" data-cat="max" data-titulo="B entre placas de capacitor carregando">
+<div class="q">Um capacitor de placas circulares de raio $R$ é carregado por uma corrente constante $i$. Determine $B$ entre as placas a uma distância $r$ do eixo, para $r\lt R$ e $r\gt R$.</div>
+<div class="pst"><div class="ask">Qual lei?</div><ol>
+<li class="ok">Ampère–Maxwell: entre as placas só existe corrente de deslocamento.</li>
+<li>Ampère simples: $i_{\text{env}}=0$, então $B=0$.<i class="fb">Esse é o paradoxo que Maxwell resolveu: o campo elétrico variável também gera $B$ (via $i_d$).</i></li>
+<li>Faraday.<i class="fb">Faraday trata de $B$ variável gerando $E$. Aqui é o contrário.</i></li></ol>
+<div class="do">$\oint\vec B\cdot d\vec l=\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$, com um círculo de raio $r$ paralelo às placas.</div></div>
+<div class="pst"><div class="ask">Campo elétrico entre as placas e sua taxa de variação?</div><ol>
+<li class="ok">$E=\dfrac{q}{\varepsilon_0\pi R^2}$, $\;\dfrac{dE}{dt}=\dfrac{i}{\varepsilon_0\pi R^2}$</li>
+<li>$E=\dfrac{q}{2\pi\varepsilon_0 r}$<i class="fb">Esse é o campo de uma linha de carga. Entre placas paralelas, $E=\sigma/\varepsilon_0$ é uniforme.</i></li>
+<li>$E=\dfrac{q}{4\pi\varepsilon_0 r^2}$<i class="fb">Esse é o campo de uma carga pontual.</i></li></ol>
+<div class="do">$\sigma=\dfrac{q}{\pi R^2}$, $E=\dfrac{\sigma}{\varepsilon_0}$, e $\dfrac{dq}{dt}=i$.</div></div>
+<div class="pst"><div class="ask">Corrente de deslocamento <b>envolvida</b> pelo círculo de raio $r\lt R$?</div><ol>
+<li class="ok">$i_d=\varepsilon_0\pi r^2\dfrac{dE}{dt}=i\dfrac{r^2}{R^2}$</li>
+<li>$i_d=i$<i class="fb">$i$ é a corrente de deslocamento <b>total</b> (área $\pi R^2$). O círculo menor envolve só a fração $r^2/R^2$.</i></li>
+<li>$i_d=i\dfrac{r}{R}$<i class="fb">O fluxo é proporcional à <b>área</b>, então a fração é $r^2/R^2$.</i></li></ol>
+<div class="do">$\Phi_E=E\pi r^2$, então $i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}=\dfrac{i\,r^2}{R^2}$.</div></div>
+<div class="pst"><div class="ask">$B$ dentro e fora?</div><ol>
+<li class="ok">$B=\dfrac{\mu_0 ir}{2\pi R^2}$ ($r\lt R$) e $B=\dfrac{\mu_0 i}{2\pi r}$ ($r\gt R$).</li>
+<li>$B=\dfrac{\mu_0 i}{2\pi r}$ em todo lugar.<i class="fb">Dentro, só uma fração de $i_d$ é envolvida.</i></li>
+<li>$B=\dfrac{\mu_0 ir^2}{2\pi R^2}$ dentro.<i class="fb">Faltou dividir pelo comprimento $2\pi r$ da amperiana.</i></li></ol>
+<div class="do">$B\,2\pi r=\mu_0 i_{d,\text{env}}$. É o mesmo perfil de um fio grosso com corrente uniforme.</div></div>
+<div class="fim">$$B=\frac{\mu_0 i\,r}{2\pi R^2}\ (r\lt R),\qquad B=\frac{\mu_0 i}{2\pi r}\ (r\gt R)$$ Linhas de $\vec B$ são círculos em torno do eixo.</div>
+</div>
+
+<div class="ps" data-id="ps-Vt" data-cat="max" data-titulo="Corrente de deslocamento com V(t)">
+<div class="q">Um capacitor de placas paralelas (área $A$, separação $d$) tem tensão $V(t)=V_0\sin\omega t$. Determine a corrente de deslocamento entre as placas.</div>
+<div class="pst"><div class="ask">Campo elétrico entre as placas?</div><ol>
+<li class="ok">$E=\dfrac{V(t)}{d}$</li>
+<li>$E=V(t)\,d$<i class="fb">Unidade errada: $E$ é V/m. $V=Ed$, então $E=V/d$.</i></li>
+<li>$E=\dfrac{V(t)}{A}$<i class="fb">A tensão se distribui ao longo da separação $d$, não da área.</i></li></ol>
+<div class="do">Campo uniforme entre as placas: $E=\dfrac{V_0\sin\omega t}{d}$.</div></div>
+<div class="pst"><div class="ask">Fluxo elétrico?</div><ol>
+<li class="ok">$\Phi_E=EA=\dfrac{AV(t)}{d}$</li>
+<li>$\Phi_E=E\,d$<i class="fb">Fluxo é campo vezes <b>área</b> perpendicular.</i></li>
+<li>$\Phi_E=\dfrac{q}{\varepsilon_0}$ e $q$ não é dado, então não dá para calcular.<i class="fb">Dá sim: $q=CV$. Mas é mais direto usar $\Phi_E=EA$.</i></li></ol>
+<div class="do">$\Phi_E=\dfrac{AV_0}{d}\sin\omega t$.</div></div>
+<div class="pst"><div class="ask">Corrente de deslocamento?</div><ol>
+<li class="ok">$i_d=\dfrac{\varepsilon_0A}{d}V_0\,\omega\cos\omega t$</li>
+<li>$i_d=\dfrac{\varepsilon_0A}{d}V_0\sin\omega t$<i class="fb">Faltou derivar: $i_d=\varepsilon_0\,d\Phi_E/dt$.</i></li>
+<li>$i_d=\dfrac{A}{d}V_0\omega\cos\omega t$<i class="fb">Faltou o $\varepsilon_0$.</i></li></ol>
+<div class="do">$i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}=C\dfrac{dV}{dt}$, com $C=\dfrac{\varepsilon_0A}{d}$.</div></div>
+<div class="fim">$i_d=CV_0\omega\cos\omega t$, igual à corrente nos fios (continuidade). O valor máximo é $CV_0\omega$.</div>
+</div>
+
+<div class="ps" data-id="ps-rl-liga" data-cat="rl" data-titulo="RL ligando: i(t), meia corrente, energia">
+<div class="q">Bateria $\varepsilon$, resistor $R$ e indutor $L$ em série. A chave fecha em $t=0$. Determine $i(t)$, o instante em que $i$ atinge metade do valor final e a energia final armazenada.</div>
+<div class="pst"><div class="ask">Equação da malha (percorrendo no sentido da corrente)?</div><ol>
+<li class="ok">$\varepsilon-Ri-L\dfrac{di}{dt}=0$</li>
+<li>$\varepsilon-Ri+L\dfrac{di}{dt}=0$<i class="fb">O indutor se opõe ao aumento da corrente: no sentido de $i$ ele é uma <b>queda</b> $L\,di/dt$.</i></li>
+<li>$\varepsilon-Ri-\dfrac{q}{C}=0$<i class="fb">Não há capacitor no circuito.</i></li></ol>
+<div class="do">EDO de 1ª ordem: $L\dfrac{di}{dt}=\varepsilon-Ri$.</div></div>
+<div class="pst"><div class="ask">Condição inicial?</div><ol>
+<li class="ok">$i(0)=0$: a corrente no indutor não salta.</li>
+<li>$i(0)=\varepsilon/R$<i class="fb">Esse é o valor <b>final</b>. Em $t=0^+$ o indutor ainda não deixou a corrente crescer.</i></li>
+<li>$i(0)=\varepsilon/L$<i class="fb">Unidades erradas (V/H não é A). E a corrente começa em zero.</i></li></ol>
+<div class="do">Logo após fechar, o indutor age como chave aberta.</div></div>
+<div class="pst"><div class="ask">Solução?</div><ol>
+<li class="ok">$i=\dfrac{\varepsilon}{R}\left(1-e^{-Rt/L}\right)$</li>
+<li>$i=\dfrac{\varepsilon}{R}e^{-Rt/L}$<i class="fb">Essa é a descarga (começa no máximo). Ao ligar, $i$ parte de 0 e cresce.</i></li>
+<li>$i=\dfrac{\varepsilon}{R}\left(1-e^{-Lt/R}\right)$<i class="fb">$\tau=L/R$, então o expoente é $-Rt/L$. Cheque unidades: H/Ω = s.</i></li></ol>
+<div class="do">$\tau=\dfrac LR$, $\;i_\infty=\dfrac{\varepsilon}{R}$.</div></div>
+<div class="pst"><div class="ask">Quando $i=\dfrac{i_\infty}{2}$?</div><ol>
+<li class="ok">$t=\tau\ln2=\dfrac LR\ln2$</li>
+<li>$t=\dfrac{\tau}{2}$<i class="fb">A exponencial não é linear: resolva $e^{-t/\tau}=\tfrac12$.</i></li>
+<li>$t=\tau$<i class="fb">Em $t=\tau$ a corrente é $1-e^{-1}\approx63\%$ do final.</i></li></ol>
+<div class="do">$1-e^{-t/\tau}=\tfrac12$, então $e^{-t/\tau}=\tfrac12$ e $t=\tau\ln2$.</div></div>
+<div class="fim">$i(t)=\dfrac{\varepsilon}{R}(1-e^{-Rt/L})$, $\;t_{1/2}=\dfrac LR\ln2$, $\;U_\infty=\dfrac12L\dfrac{\varepsilon^2}{R^2}$.</div>
+</div>
+
+<div class="ps" data-id="ps-rl-desc" data-cat="rl" data-titulo="RL sem fonte: descarga e energia">
+<div class="q">Um indutor $L$ está há muito tempo em série com bateria $\varepsilon$ e resistor $R$. Em $t=0$ a bateria é retirada e o circuito fica só com $L$ e $R$. Determine $i(t)$ e o instante em que a energia no indutor cai à metade.</div>
+<div class="pst"><div class="ask">Corrente em $t=0$?</div><ol>
+<li class="ok">$i_0=\varepsilon/R$ (regime: indutor como fio, e $i$ não salta).</li>
+<li>$i_0=0$, porque a bateria saiu.<i class="fb">O indutor <b>mantém</b> a corrente no instante da troca. Ela só decai depois.</i></li>
+<li>$i_0=\varepsilon/2R$<i class="fb">Não há divisor aqui: em regime, o indutor é fio e $i=\varepsilon/R$.</i></li></ol>
+<div class="do">$i(0^+)=i(0^-)=\varepsilon/R$.</div></div>
+<div class="pst"><div class="ask">Equação e solução?</div><ol>
+<li class="ok">$L\dfrac{di}{dt}+Ri=0\;\Rightarrow\;i=i_0e^{-t/\tau}$, $\tau=L/R$</li>
+<li>$i=i_0(1-e^{-t/\tau})$<i class="fb">Essa cresce a partir de zero. Sem fonte a corrente só pode decair.</i></li>
+<li>$i=i_0\cos(t/\sqrt{L R})$<i class="fb">Oscilação exige capacitor (LC). RL é 1ª ordem: exponencial.</i></li></ol>
+<div class="do">A energia do indutor alimenta o resistor até se esgotar.</div></div>
+<div class="pst"><div class="ask">Quando a <b>energia</b> cai à metade?</div><ol>
+<li class="ok">$U\propto i^2\propto e^{-2t/\tau}$, então $t=\dfrac{\tau}{2}\ln2$.</li>
+<li>$t=\tau\ln2$<i class="fb">Esse é o tempo para a <b>corrente</b> cair à metade. A energia vai com $i^2$ e cai duas vezes mais rápido.</i></li>
+<li>$t=2\tau\ln2$<i class="fb">Ao contrário: a energia cai mais rápido que a corrente, não mais devagar.</i></li></ol>
+<div class="do">$e^{-2t/\tau}=\tfrac12$, então $t=\dfrac{\tau\ln2}{2}$.</div></div>
+<div class="fim">$i(t)=\dfrac{\varepsilon}{R}e^{-Rt/L}$; energia à metade em $t=\dfrac{L}{2R}\ln2$; calor total no resistor $=\dfrac12L\dfrac{\varepsilon^2}{R^2}$.</div>
+</div>
+
+<div class="ps" data-id="ps-lc" data-cat="lc" data-titulo="LC: capacitor carregado ligado ao indutor">
+<div class="q">Um capacitor $C$ com carga $Q_0$ é ligado em $t=0$ a um indutor $L$ (sem resistência). Determine $q(t)$, a corrente máxima e o primeiro instante em que as energias elétrica e magnética são iguais.</div>
+<div class="pst"><div class="ask">Equação do circuito?</div><ol>
+<li class="ok">$L\dfrac{d^2q}{dt^2}+\dfrac qC=0$</li>
+<li>$L\dfrac{dq}{dt}+\dfrac qC=0$<i class="fb">A tensão no indutor é $L\,di/dt=L\,d^2q/dt^2$. A equação é de <b>2ª ordem</b>, por isso oscila.</i></li>
+<li>$\dfrac qC=0$<i class="fb">Faltou o indutor na malha.</i></li></ol>
+<div class="do">Mesma forma do oscilador massa–mola: $\ddot q+\omega^2q=0$.</div></div>
+<div class="pst"><div class="ask">Frequência angular?</div><ol>
+<li class="ok">$\omega=\dfrac{1}{\sqrt{LC}}$</li>
+<li>$\omega=\sqrt{LC}$<i class="fb">Unidades: $\sqrt{LC}$ está em segundos. $\omega$ é o inverso.</i></li>
+<li>$\omega=\dfrac{1}{LC}$<i class="fb">Faltou a raiz: $\omega^2=1/LC$.</i></li></ol>
+<div class="do">Período $T=2\pi\sqrt{LC}$.</div></div>
+<div class="pst"><div class="ask">$q(t)$ com $q(0)=Q_0$ e $i(0)=0$?</div><ol>
+<li class="ok">$q=Q_0\cos\omega t$</li>
+<li>$q=Q_0\sin\omega t$<i class="fb">Isso daria $q(0)=0$. Começa carregado, então cosseno.</i></li>
+<li>$q=Q_0e^{-t/\sqrt{LC}}$<i class="fb">Sem resistor não há perda: oscilação, não decaimento.</i></li></ol>
+<div class="do">$i=\dfrac{dq}{dt}=-\omega Q_0\sin\omega t$; $i(0)=0$ ✔.</div></div>
+<div class="pst"><div class="ask">Corrente máxima?</div><ol>
+<li class="ok">$I_{\max}=\omega Q_0=\dfrac{Q_0}{\sqrt{LC}}$</li>
+<li>$I_{\max}=\dfrac{Q_0}{C}$<i class="fb">Isso é tensão (V), não corrente.</i></li>
+<li>$I_{\max}=Q_0\sqrt{LC}$<i class="fb">Unidade C·s, não A. Pela energia: $\dfrac{Q_0^2}{2C}=\dfrac12LI^2$.</i></li></ol>
+<div class="do">Também por energia: $\dfrac{Q_0^2}{2C}=\dfrac12LI_{\max}^2$.</div></div>
+<div class="pst"><div class="ask">Primeiro instante com $U_E=U_B$?</div><ol>
+<li class="ok">$q=\dfrac{Q_0}{\sqrt2}$, então $\omega t=\dfrac\pi4$ e $t=\dfrac T8=\dfrac\pi4\sqrt{LC}$.</li>
+<li>$t=\dfrac T4$<i class="fb">Em $T/4$ o capacitor está descarregado: toda a energia é magnética.</i></li>
+<li>$q=\dfrac{Q_0}{2}$<i class="fb">Energia vai com $q^2$: metade da energia corresponde a $q=Q_0/\sqrt2$.</i></li></ol>
+<div class="do">$\dfrac{q^2}{2C}=\dfrac12\cdot\dfrac{Q_0^2}{2C}$, então $\cos^2\omega t=\tfrac12$.</div></div>
+<div class="fim">$q=Q_0\cos\dfrac{t}{\sqrt{LC}}$, $\;I_{\max}=\dfrac{Q_0}{\sqrt{LC}}$, $\;t=\dfrac{\pi}{4}\sqrt{LC}$.</div>
+</div>
 
 <!-- ============ FLASHCARDS ============ -->
 <div class="cd" data-a="7"><div>Força magnética sobre uma carga (vetor e módulo)</div><div>$\vec F=q\,\vec v\times\vec B$<br>$F=|q|vB\sin\theta$</div></div>
@@ -1728,6 +2394,12 @@ const SIMS=all(".simset").map(s=>{const D=all(".sd",s).map(e=>({titulo:e.dataset
 const BOOK=all(".bk").map(b=>({a:+b.dataset.a,cap:b.dataset.cap,titulo:b.dataset.titulo,d:H(b.querySelector(".d")),nums:all("span.n",b).map(x=>x.textContent.trim())}));
 const LIVRO_INTRO=H(D.querySelector("#livro-intro"));
 const BOOK_TOTAL=new Set(BOOK.flatMap(b=>b.nums)).size;
+const MCAT={bs:"Biot–Savart",amp:"Ampère",far:"B→E · Faraday",max:"E→B · Maxwell",rl:"Circuito RL",lc:"Circuito LC"};
+const optOf=li=>{const c=li.cloneNode(true);const f=c.querySelector(".fb");const fb=f?f.innerHTML:"";if(f)f.remove();return {h:c.innerHTML,ok:li.classList.contains("ok"),fb}};
+const MCOLA=all(".mc").map(e=>({cat:e.dataset.cat,h:e.innerHTML}));
+const MGUIA=all(".mg").map(e=>({cat:e.dataset.cat,t:e.dataset.titulo,h:e.innerHTML}));
+const MQ=all(".mq").map(e=>({cat:e.dataset.cat,p:H(e.querySelector(".p")),o:all("li",e.querySelector("ol")).map(optOf),e:H(e.querySelector(".e"))}));
+const PS=all(".ps").map(e=>({id:e.dataset.id,cat:e.dataset.cat,t:e.dataset.titulo,q:H(e.querySelector(":scope>.q")),steps:all(".pst",e).map(s=>({ask:H(s.querySelector(".ask")),o:all("li",s.querySelector("ol")).map(optOf),done:H(s.querySelector(".do"))})),fim:H(e.querySelector(".fim"))}));
 const IDS=Object.keys(LESSONS).map(Number).sort((a,b)=>a-b);
 const lab=a=>"A"+String(a).padStart(2,"0");
 
@@ -1736,6 +2408,7 @@ let S=store.get("st",null);
 if(!S) S={xp:0,box:{},seen:{},best:0,ach:{},ans:0,ok:0,fast:0,sessions:0,aw:{},book:{},sim:null,simBest:null};
 S.book=S.book||{};
 S.sims=S.sims||{};S.simBestBy=S.simBestBy||{};
+S.met=S.met||{q:{},p:{}};
 if(S.sim){S.sims[SIMS[0].id]=S.sim;delete S.sim}
 if(S.simBest!=null&&!Object.keys(S.simBestBy).length) S.simBestBy[SIMS[0].id]=S.simBest;
 const save=()=>store.set("st",S);
@@ -1800,7 +2473,7 @@ function renderFilters(){const f=$("#filters");f.innerHTML="";f.style.display=FI
  mk("all","Todas");IDS.forEach(a=>mk(a,lab(a)+" · "+LESSONS[a].split(/[,(]/)[0]))}
 function setView(v){view=v;store.set("view",v);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));renderFilters();renderView();scrollTo(0,0)}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-function renderView(){({painel:renderPainel,treino:renderTreino,resumo:renderResumo,formulas:renderFormulas,slides:()=>renderList("slide"),provas:()=>renderList("prova"),simulado:renderSim,livro:renderLivro})[view]()}
+function renderView(){({painel:renderPainel,treino:renderTreino,resumo:renderResumo,formulas:renderFormulas,metodo:renderMetodo,slides:()=>renderList("slide"),provas:()=>renderList("prova"),simulado:renderSim,livro:renderLivro})[view]()}
 
 // ---------- sincronizar por código
 function exportCode(){return "F328P2:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
@@ -1814,6 +2487,7 @@ function importCode(code){
  for(const f of ["xp","best","ans","ok","fast","sessions"]) S[f]=mx(S[f],o[f]);
  if(o.simBest!=null) S.simBest=Math.max(S.simBest||0,o.simBest);
  S.perfect=S.perfect||!!o.perfect;
+ const om=o.met||{};Object.assign(S.met.q,om.q||{});for(const k in (om.p||{})) S.met.p[k]=Math.max(S.met.p[k]||0,+om.p[k]||0);
 }
 
 // ---------- PAINEL
@@ -1833,6 +2507,7 @@ function renderPainel(){
    <div class="row" style="flex-direction:column">
     <button class="btn pri big" id="go-fast">⚡ Rodada relâmpago (10)</button>
     <button class="btn big" id="go-weak">🎯 Atacar pontos fracos: ${weak.map(lab).join(", ")}</button>
+    <button class="btn" id="go-met">🧭 Cheatsheet dos essenciais + treino de método</button>
     <button class="btn" id="go-sim">⏱️ Fazer o simulado da P2</button>
     <button class="btn" id="go-err" ${ITEMS.some(x=>(x.t==="quiz"||x.t==="card")&&S.seen[x.k]&&box(x.k)===0)?"":"disabled"}>🔁 Revisar meus erros</button>
    </div></div>
@@ -1844,7 +2519,7 @@ function renderPainel(){
    <div class="row small muted" style="margin-top:6px;align-items:center"><span>${Math.round(ma*100)}% · ${seen}/${its.length} vistos</span><span class="badge ${LV[l][1]}" style="margin-left:auto">${LV[l][0]}</span></div>
    <div class="bar"><div style="width:${Math.max(2,ma*100)}%;background:${barColor(l)}"></div></div>
    <div class="acts"><button class="btn" data-train="${a}">⚡ Quiz</button><button class="btn" data-res="${a}">📘 Resumo</button><button class="btn" data-ex="${a}">📝 Slides</button></div></div>`});
- h+=`</div><div class="card small"><b>Outras frentes:</b> exercícios dos slides ${doneOf("slide")}/${SLIDES.length} · prova antiga ${doneOf("prova")}/${PROVAS.length} · livro ${nb}/${tb}</div>
+ h+=`</div><div class="card small"><b>Outras frentes:</b> exercícios dos slides ${doneOf("slide")}/${SLIDES.length} · prova antiga ${doneOf("prova")}/${PROVAS.length} · livro ${nb}/${tb} · quiz de método ${Object.keys(S.met.q).length}/${MQ.length} · passo a passo ${Object.keys(S.met.p).length}/${PS.length}</div>
  <h3 style="margin:20px 0 6px">Conquistas <span class="muted small">${Object.keys(S.ach).length}/${ACH.length}</span></h3><div class="ach">`;
  ACH.forEach(([id,e,t,d])=>{h+=`<div class="a ${S.ach[id]?"got":""}"><span class="e">${e}</span><b>${t}</b><br>${d}</div>`});
  h+=`</div><div class="card" id="sync"><h3>📲 Levar o progresso para outro aparelho</h3>
@@ -1862,12 +2537,13 @@ function renderPainel(){
  $("#go-fast").onclick=()=>startSession({mode:"mix",n:10,lessons:IDS});
  $("#go-weak").onclick=()=>startSession({mode:"mix",n:10,lessons:weak});
  $("#go-sim").onclick=()=>setView("simulado");
+ $("#go-met").onclick=()=>setView("metodo");
  $("#go-err").onclick=()=>startSession({mode:"err",n:15,lessons:IDS});
  document.querySelectorAll("[data-train]").forEach(b=>b.onclick=()=>startSession({mode:"mix",n:10,lessons:[+b.dataset.train]}));
  document.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{sel=+b.dataset.res;store.set("sel",sel);setView("resumo")});
  document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{sel=+b.dataset.ex;store.set("sel",sel);setView("slides")});
  $("#reset").onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Clique de novo para zerar";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Zerar tudo"}},4000);return}
-  S={xp:0,box:{},seen:{},best:0,ach:{},ans:0,ok:0,fast:0,sessions:0,aw:{},book:{},sims:{},simBestBy:{},simBest:null};save();renderHUD();renderPainel()};
+  S={xp:0,box:{},seen:{},best:0,ach:{},ans:0,ok:0,fast:0,sessions:0,aw:{},book:{},sims:{},simBestBy:{},simBest:null,met:{q:{},p:{}}};save();renderHUD();renderPainel()};
 }
 
 // ---------- QUIZ / FLASHCARDS
@@ -2001,6 +2677,101 @@ function renderFormulas(){
  let h=`<div class="card small muted">Formulário completo da P2. A prova não permite calculadora: decore as relações e treine as simplificações ($\\mu_0=4\\pi\\times10^{-7}$ T·m/A, então $\\dfrac{\\mu_0}{2\\pi}=2\\times10^{-7}$ e $\\dfrac{\\mu_0}{4\\pi}=10^{-7}$).</div>`;
  IDS.filter(inSel).forEach(a=>{h+=`<div class="card"><div class="row" style="align-items:center"><span class="tag">${lab(a)}</span><h3 style="margin:0">${LESSONS[a]}</h3></div>${FORM[a]||""}</div>`});
  $("#v-formulas").innerHTML=h;
+}
+
+// ---------- ESTRATÉGIA (cheatsheet, guia, quiz de método, passo a passo)
+let metMode=store.get("metMode","cola"),metCat=store.get("metCat","all"),mqs=null,psCur=null;
+if(metCat!=="all"&&!MCAT[metCat]) metCat="all";
+const catTag=c=>MCAT[c]?`<span class="tag">${MCAT[c]}</span>`:"";
+const inCat=c=>metCat==="all"||c===metCat||c==="all";
+const range=n=>Array.from({length:n},(_,i)=>i);
+function renderMetodo(){
+ const el=$("#v-metodo");
+ const modes=[["cola","📄 Cheatsheet"],["guia","🗺️ Questão pede → faça"],["quiz","❓ Quiz de método"],["passo","🪜 Passo a passo"]];
+ let h=`<div class="card"><h3>🧭 Estratégia para a P2</h3><p class="muted small" style="margin:0 0 10px">Foco nos essenciais indicados pelo professor: campo por Biot–Savart (geometria geral) e por Ampère/Ampère–Maxwell (alta simetria), $\\vec B$ variável induzindo $\\vec E$ e $\\vec E$ variável induzindo $\\vec B$, e circuitos RL e LC sem fonte.</p>
+ <div class="seg" style="flex-wrap:wrap">${modes.map(([v,t])=>`<button data-mm="${v}" class="${metMode===v?"on":""}">${t}</button>`).join("")}</div>
+ <div class="filters" style="padding:10px 0 0">${[["all","Todos"],...Object.entries(MCAT)].map(([v,t])=>`<button class="chip ${metCat===v?"on":""}" data-mcat="${v}">${t}</button>`).join("")}</div></div>`;
+ if(metMode==="cola") h+=MCOLA.filter(c=>inCat(c.cat)).map(c=>`<div class="card">${c.h}</div>`).join("");
+ else if(metMode==="guia"){
+  h+=`<div class="card small muted">Para cada modelo de questão: as <b>pistas</b> no enunciado que denunciam o modelo, o <b>método</b>, o roteiro de passos e a armadilha típica.</div>`;
+  h+=MGUIA.filter(g=>inCat(g.cat)).map(g=>`<div class="card">${catTag(g.cat)}<h3 style="margin-top:6px">${g.t}</h3>${g.h}</div>`).join("");
+ }
+ else if(metMode==="quiz") h+=metQuizHTML();
+ else h+=metPassoHTML();
+ el.innerHTML=h;
+ el.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{metMode=b.dataset.mm;store.set("metMode",metMode);renderMetodo()});
+ el.querySelectorAll("[data-mcat]").forEach(b=>b.onclick=()=>{metCat=b.dataset.mcat;store.set("metCat",metCat);mqs=null;psCur=null;renderMetodo()});
+ if(metMode==="quiz") bindMetQuiz(el);
+ if(metMode==="passo") bindMetPasso(el);
+}
+function metQuizHTML(){
+ const pool=range(MQ.length).filter(i=>inCat(MQ[i].cat));
+ if(!mqs){const got=pool.filter(i=>S.met.q[i]).length;
+  return `<div class="card"><h3>❓ Quiz de método</h3><p class="small">Cada pergunta descreve o que uma questão pede; escolha <b>como resolver</b> (que lei, que curva, que fórmula ou atalho). Não é para fazer a conta, é para treinar o reconhecimento do modelo.</p>
+  <p class="muted small">${pool.length} perguntas neste filtro · ${got} já acertadas · +6 XP por acerto</p>
+  <div class="row"><button class="btn pri big" id="mq-go" ${pool.length?"":"disabled"}>▶ Começar (${Math.min(10,pool.length)} perguntas)</button><button class="btn big" id="mq-all" ${pool.length?"":"disabled"}>Todas (${pool.length})</button></div></div>`}
+ if(mqs.k>=mqs.list.length){const n=mqs.list.length;
+  return `<div class="card" style="text-align:center"><h3>${mqs.ok===n?"Método afiado! 💯":mqs.ok>=.7*n?"Mandou bem! 🔥":"Revise o guia e tente de novo 📘"}</h3><p class="score">${mqs.ok}/${n}</p>
+  <div class="row center" style="justify-content:center">${mqs.wrong.length?`<button class="btn pri" id="mq-redo">🔁 Refazer os ${mqs.wrong.length} que errei</button>`:""}<button class="btn" id="mq-new">Nova rodada</button><button class="btn" id="mq-guia">🗺️ Abrir o guia</button></div></div>`}
+ const it=mqs.list[mqs.k],q=MQ[it.i],n=mqs.list.length;
+ let h=`<div class="shead"><span class="muted small">${mqs.k+1} de ${n}</span><span style="margin-left:auto" class="small"><b class="gain">${mqs.ok} ✔</b></span><button class="btn" id="mq-quit" style="padding:5px 10px;font-size:13px">Sair</button></div>
+ <div class="progress"><div style="width:${100*mqs.k/n}%"></div></div><div class="card" id="mqcard">${catTag(q.cat)}<h3 style="margin-top:8px;font-weight:600">${q.p}</h3><p class="muted small" style="margin:2px 0 0">Como você resolve?</p>`;
+ it.order.forEach((oi,j)=>{let c="opt";if(mqs.picked!=null){if(q.o[oi].ok)c+=" right";else if(oi===mqs.picked)c+=" wrong"}
+  h+=`<button class="${c}" data-mo="${oi}" ${mqs.picked!=null?"disabled":""}><b>${j+1})</b> ${q.o[oi].h}</button>`});
+ if(mqs.picked!=null){const ok=q.o[mqs.picked].ok;
+  h+=`<div class="expl"><b>${ok?"✔ Isso!":"✘ Não é o melhor caminho."}</b> ${q.e}</div><div class="row" style="margin-top:12px;justify-content:center"><button class="btn pri" id="mq-next">${mqs.k+1<n?"Próxima →":"Ver resultado"}</button></div>`}
+ return h+`</div>`;
+}
+function bindMetQuiz(el){
+ const start=list=>{mqs={list:list.map(i=>({i,order:shuffle(range(MQ[i].o.length))})),k:0,picked:null,ok:0,wrong:[]};renderMetodo()};
+ const pool=()=>range(MQ.length).filter(i=>inCat(MQ[i].cat));
+ const b=id=>el.querySelector("#"+id);
+ if(b("mq-go")) b("mq-go").onclick=()=>start(shuffle(pool()).slice(0,10));
+ if(b("mq-all")) b("mq-all").onclick=()=>start(shuffle(pool()));
+ if(b("mq-new")) b("mq-new").onclick=()=>{mqs=null;renderMetodo()};
+ if(b("mq-guia")) b("mq-guia").onclick=()=>{mqs=null;metMode="guia";store.set("metMode",metMode);renderMetodo();scrollTo(0,0)};
+ if(b("mq-redo")) b("mq-redo").onclick=()=>start(shuffle(mqs.wrong));
+ if(b("mq-quit")) b("mq-quit").onclick=()=>{mqs.list=mqs.list.slice(0,mqs.k+(mqs.picked!=null?1:0));mqs.k=mqs.list.length;renderMetodo()};
+ if(b("mq-next")) b("mq-next").onclick=()=>{mqs.k++;mqs.picked=null;renderMetodo()};
+ el.querySelectorAll("[data-mo]").forEach(x=>x.onclick=()=>{if(mqs.picked!=null)return;const it=mqs.list[mqs.k],o=+x.dataset.mo;mqs.picked=o;
+  if(MQ[it.i].o[o].ok){mqs.ok++;S.met.q[it.i]=1;S.ans++;S.ok++;addXP(6);beep("ok")}else{mqs.wrong.push(it.i);S.ans++;beep("bad")}
+  save();checkAch();renderMetodo();if(!MQ[it.i].o[o].ok){const c=$("#mqcard");if(c)c.classList.add("shake")}});
+}
+function metPassoHTML(){
+ if(!psCur){const list=PS.filter(p=>inCat(p.cat));
+  return `<div class="card"><h3>🪜 Passo a passo</h3><p class="small">Resolva uma questão escolhendo, a cada etapa, o <b>próximo passo</b> certo. Errou? Você vê por que aquela opção falha e tenta de novo. Acertar de primeira vale +5 XP por passo.</p></div>
+  <div class="modes">${list.map(p=>{const b=S.met.p[p.id];return `<button class="mode" data-ps="${p.id}"><span class="small">${MCAT[p.cat]}</span><b>${p.t}</b><span>${p.steps.length} passos · ${b!=null?`melhor: ${b}/${p.steps.length} de primeira`:"ainda não feito"}</span></button>`}).join("")}</div>`}
+ const p=PS.find(x=>x.id===psCur.id),n=p.steps.length;
+ let h=`<div class="shead"><button class="btn" id="ps-back" style="padding:5px 10px;font-size:13px">← Lista</button><span class="muted small">Passo ${Math.min(psCur.k+1,n)} de ${n}</span><span style="margin-left:auto" class="small"><b class="gain">${psCur.first} de primeira</b></span></div>
+ <div class="progress"><div style="width:${100*psCur.k/n}%"></div></div>
+ <div class="card">${catTag(p.cat)}<h3 style="margin-top:6px">${p.t}</h3><div class="ideia">${p.q}</div>`;
+ for(let j=0;j<Math.min(psCur.k,n);j++){const s=p.steps[j],c=s.o.find(o=>o.ok);h+=`<div class="mstep"><div class="ask">${j+1}. ${s.ask}</div><div>✔ ${c.h}</div><div class="small" style="margin-top:4px">${s.done}</div></div>`}
+ if(psCur.k<n){const s=p.steps[psCur.k];
+  h+=`<div class="passo" id="pscard"><div class="ask" style="font-weight:700">${psCur.k+1}. ${s.ask}</div>`;
+  psCur.order[psCur.k].forEach((oi,j)=>{const o=s.o[oi],w=psCur.wrong.includes(oi),shown=psCur.state==="shown";let c="opt";if(w)c+=" wrong";if(shown&&o.ok)c+=" right";
+   h+=`<button class="${c}" data-po="${oi}" ${w||shown?"disabled":""}><b>${"abcd"[j]})</b> ${o.h}</button>`;if(w&&o.fb)h+=`<div class="fbw">↳ ${o.fb}</div>`});
+  if(psCur.state==="shown") h+=`<div class="expl"><b>✔ ${psCur.wrong.length?"Agora sim.":"Certo de primeira!"}</b> ${s.done}</div><div class="row" style="margin-top:10px;justify-content:center"><button class="btn pri" id="ps-next">${psCur.k+1<n?"Próximo passo →":"Ver resposta final"}</button></div>`;
+  h+=`</div>`;
+ }else{
+  h+=`<div class="sol"><h5>Resposta final</h5>${p.fim}</div><p class="small" style="text-align:center;margin-top:10px">Acertou <b>${psCur.first}/${n}</b> passos de primeira.</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="ps-again">↺ Refazer</button><button class="btn" id="ps-list">Outra questão</button></div>`;
+ }
+ return h+`</div>`;
+}
+function bindMetPasso(el){
+ const startPs=id=>{const p=PS.find(x=>x.id===id);psCur={id,k:0,state:"ask",wrong:[],first:0,order:p.steps.map(s=>shuffle(range(s.o.length)))};renderMetodo();scrollTo(0,0)};
+ el.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>startPs(b.dataset.ps));
+ const b=id=>el.querySelector("#"+id);
+ if(b("ps-back")) b("ps-back").onclick=()=>{psCur=null;renderMetodo()};
+ if(b("ps-list")) b("ps-list").onclick=()=>{psCur=null;renderMetodo();scrollTo(0,0)};
+ if(b("ps-again")) b("ps-again").onclick=()=>startPs(psCur.id);
+ if(b("ps-next")) b("ps-next").onclick=()=>{const p=PS.find(x=>x.id===psCur.id);psCur.k++;psCur.state="ask";psCur.wrong=[];
+  if(psCur.k>=p.steps.length){S.met.p[p.id]=Math.max(S.met.p[p.id]||0,psCur.first);if(!S.aw["ps"+p.id]){S.aw["ps"+p.id]=1;addXP(10);toast("🪜 Questão concluída","+10 XP")}if(psCur.first===p.steps.length)burst(18);save();checkAch()}
+  const y=scrollY;renderMetodo();scrollTo(0,y)};
+ el.querySelectorAll("[data-po]").forEach(x=>x.onclick=()=>{if(psCur.state!=="ask")return;const p=PS.find(q=>q.id===psCur.id),s=p.steps[psCur.k],oi=+x.dataset.po;
+  const y=scrollY;
+  if(s.o[oi].ok){if(!psCur.wrong.length){psCur.first++;addXP(5)}psCur.state="shown";beep("ok");save();renderMetodo();scrollTo(0,y)}
+  else{psCur.wrong.push(oi);beep("bad");renderMetodo();scrollTo(0,y);const c=$("#pscard");if(c)c.classList.add("shake")}});
 }
 
 // ---------- LISTAS (slides / prova antiga)
