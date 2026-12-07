@@ -1,5 +1,5 @@
-# F328 Arena P2
+# F328 Arena Exame
 
-Simulado e material de estudo para a P2 de F328 (Física Geral III, UNICAMP): resumos, formulário, quiz, exercícios resolvidos, prova antiga e simulado.
+Material de estudo para o exame de F328 (Física Geral III, UNICAMP): questões de exames antigos resolvidas, simulados cronometrados, resumos, formulário, quiz e exercícios do curso todo.
 
 Abra em https://pdgeovani.github.io/f328-p2/
